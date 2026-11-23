@@ -55,6 +55,10 @@ Access tier tells you whether it can be scanned without an account:
   pulse-grade thread on 2026-10-12 (single-node DuckDB vs Trino at 10 TB, 94 pts). `[js]` https://old.reddit.com/r/DuckDB/ . P3.
 - **r/MySQL** — 49k subscribers; thin weeks are normal, but the list otherwise covers MariaDB and has no
   MySQL-proper community at all. `[js]` https://old.reddit.com/r/MySQL/ . P3.
+- **r/SQLServer** — added 2026-11-23 after two "checked, not added" passes (10-19, 11-09): this week carried the
+  strongest commercial-engine practitioner thread anywhere (dropping nightly index rebuilds, 41 comments, Brent Ozar
+  in-thread), and a Microsoft PM runs a weekly "Friday Feedback" on optimizer/statistics changes. Tool/AI launch
+  posts still common — filter. `[js]` https://old.reddit.com/r/SQLServer/ . P3.
 
 ## Q&A
 
@@ -93,10 +97,6 @@ Access tier tells you whether it can be scanned without an account:
 
 _Real source finds only — access technique lives in references/fetching.md instead. Cap: 15
 most-recent entries; older ones roll off (git history has the rest)._
-- (2026-09-07) **Caveat learned this run:** several of the highest-comment r/SQL threads in a week can
-  share a template (lowercase philosophical title, "Postgres 15, X downstream" framing, abstract hook),
-  one author, and accounts registered the day they post. The *comments* are real practitioners. Report
-  the discussion, never attribute the framing to "the community."
 - acadia.engineering (Evan Czaplicki's Datalog-flavored query-language project) — also a recurring Community-pulse driver (its posts have twice driven the week's biggest r/programming or HN database thread); listed as a publisher in sources.md, cross-referenced here.
 - (2026-09-14) r/ClickHouse and r/MySQL added to the weekly sweep; **MariaDB Foundation Zulip** added as the
   first genuinely readable development-chat source (see Chat & messengers).
@@ -117,7 +117,6 @@ most-recent entries; older ones roll off (git history has the rest)._
   a seeding campaign rather than organic traffic — track the tag precisely so it can be filtered out.
 - (2026-09-21) **Reddit access note:** batching subreddit `.json` calls with `credentials:'omit'` fails
   wholesale ("Failed to fetch"); same-origin relative-path fetches with a ~900 ms gap between them work.
-
 - (2026-09-28) **r/databasedevelopment went silent** — zero posts in the Sep 21–27 window (third thin week running). Keep for discovery one more month; retire if October stays empty.
 - (2026-10-05) **r/databasedevelopment retirement watch cancelled** — 9 posts in the Sep 28–Oct 4 window (SQL Server columnstore internals series, a join-ordering post, a Postgres WAL decoder), ≤1 comment each. Discovery P1, still no pulse value. MariaDB JIRA REST added (see Chat & messengers). DBA SE `polardb` seeding did not recur (0 questions).
 - (2026-10-12) Thin week for Postgres on HN (no Postgres story above 6 pts); the pulse came from Reddit. **r/vectordatabase** on retirement watch: ≤1 comment per post, mostly crossposts and vendor releases — retire in November if unchanged. Noted one account posting the same templated question to three subs and low-history accounts pushing "use MariaDB instead" in r/PostgreSQL — report discussions, not framing. MariaDB Zulip logged-out view showed only the last ~2 days (message API hung). No new communities found.
@@ -125,6 +124,7 @@ most-recent entries; older ones roll off (git history has the rest)._
 - (2026-10-26) Window Oct 19–25. The week's DB debate was HN's pgrust/ClickBench thread (193 pts, 160 comments); DuckDB 2.0 and rqlite's history also passed 60 comments. Reddit was thin: apart from a resubmission of last week's Register story, no Postgres thread passed 22 comments. **r/databasedevelopment had zero posts in the window** (newest 10-17) — retire if November stays empty. r/ClickHouse: 1 of 6 posts a staff repost (improving; November recheck stands). The same few accounts posted long templated replies within minutes across r/PostgreSQL, r/mysql and r/Database, and HN users flagged bot comments on the recovery_prefetch thread — report substance, don't count them as independent practitioners. HN Algolia returned only ~25 `postgres` title/url hits; cross-check hntoplinks (documented in fetching.md) when a week looks this thin. No new communities found.
 - (2026-11-02) Window Oct 26–Nov 1. The week's two DB debates were Robert Haas's "Postgres 19 is late" repost on HN (297 pts, 196 comments by Monday; an AI-assisted bug hunter listed seven wrong-result/serializability threads he filed this summer) and **Jepsen's ParticleDB report on Lobsters (147 pts, 42 comments — the biggest Lobsters DB thread this list has seen; aphyr answered questions in-thread)**. Everything else was thin: no other HN DB story passed 40 comments, no Postgres Reddit thread passed 28, and DBA SE had **12 questions in the whole week**. r/ClickHouse: 5 posts, 0 staff blog reposts but 4 of 5 tool/vendor launches and no discussion — still no organic practitioner thread; keep on watch. One account (`diagraphic`) posted templated "when did X stop being enough / what's painful about sync" prompts to r/PostgreSQL and r/mysql the same day (28 and 37 comments); another (`drrtuy-b`) cross-posted one MariaDB article to three subs — report substance, not framing. **DBA SE seeding moved from `polardb` to `dolphindb`**: three zero-answer questions from reputation-1 accounts (350929, 350935, 350951) — track the tag. Checked and not added: **programming.dev/c/postgresql (Lemmy)** — 2,280 subscribers, ~40 monthly actives, ~2 link posts a month with ≤3 comments; lemmy.ml/lemm.ee postgresql communities are dead. Access: a Lobsters story's `.json` can't be fetched from the `/t/databases.json` page — read the story page DOM; HN item pages render fine in Control_Chrome for point/comment counts.
 - (2026-11-09) Window Nov 2–8. Thin week: the only DB thread past 100 comments was HN's PostHog-off-DuckDB post (187 pts, 119 comments; the author answered in-thread). Reddit's best were an advisory-lock-vs-`idle_in_transaction_session_timeout` war story (r/PostgreSQL, 11 comments, LLM-drafted by the author's admission — the replies carried the substance) and r/SQL's CTE-vs-temp-table thread (42 comments). r/databasedevelopment: 2 posts (Nov 3) — retirement watch continues to December. r/ClickHouse retired (see Retired). DBA SE: 5 questions all week; the `polardb` seeding pattern recurred (350962). Re-checked and still not added: r/sqlite (6 posts, max 2 comments), r/SQLServer (mostly tool/AI launches). HN Algolia returned only 555 stories ≥30 pts for the whole week — cross-check hntoplinks when a week looks this thin. No new communities found.
+- (2026-11-16) Window Nov 16–22, PG19 GA week. Biggest DB threads were HN (PG19 release notes 398 pts; Zerodha SQLite blob store 286/72; Valkey skiplist→B+ tree 204/74 with antirez in-thread) and r/SQLServer's index-rebuild thread — r/SQLServer added at P3 (see Forums). r/databasedevelopment: 3 posts, max 6 comments — watch continues to December. DBA SE `dolphindb` seeding recurred (351013, 352014, 352015). Reddit account `Discordbothost` left short templated answers in 6+ threads across four subs (looks automated — weigh its replies at zero). Re-checked, not added: r/sqlite, r/redis, r/valkey, r/dbadmin. WikiCFP refused connections this run.
 
 ## Retired (removed from weekly scan)
 

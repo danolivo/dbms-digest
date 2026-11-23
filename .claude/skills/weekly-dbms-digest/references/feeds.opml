@@ -130,7 +130,10 @@
       <outline type="rss" text="seedfa.st [confirmed 2026-11-02]" xmlUrl="https://seedfa.st/feed.xml" htmlUrl="https://seedfa.st/blog"/>
       <outline type="rss" text="PgDog blog [confirmed 2026-11-02]" xmlUrl="https://pgdog.dev/feed.xml" htmlUrl="https://pgdog.dev/blog"/>
       <outline type="rss" text="DuckDB [advertised, unfetched]" xmlUrl="https://duckdb.org/feed.xml" htmlUrl="https://duckdb.org/news/"/>
-      <!-- No usable feed: questdb.com/blog (JS-rendered), snowflake.com engineering, stormatics.tech (browser index). -->
+      <outline type="rss" text="Stormatics [confirmed 2026-11-23]" xmlUrl="https://stormatics.tech/feed" htmlUrl="https://stormatics.tech/"/>
+      <outline type="rss" text="zerodha.tech [confirmed 2026-11-23]" xmlUrl="https://zerodha.tech/index.xml" htmlUrl="https://zerodha.tech/"/>
+      <outline type="rss" text="depthfirst research [confirmed 2026-11-23; mostly non-DB]" xmlUrl="https://depthfirst.com/rss.xml" htmlUrl="https://depthfirst.com/research"/>
+      <!-- No usable feed: questdb.com/blog (JS-rendered), snowflake.com engineering. -->
     </outline>
     <outline text="English blogs (added 2026-10-12)">
       <outline type="rss" text="Command Prompt - Joshua Drake, Postgres category [browser-confirmed]" xmlUrl="https://www.commandprompt.com/rss/author/jd/category/postgres/" htmlUrl="https://www.commandprompt.com/blog/"/>
