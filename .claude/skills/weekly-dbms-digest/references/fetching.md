@@ -42,7 +42,7 @@ access this run → write nothing here.
 ## arXiv cs.DB
 - `/catchup/cs.DB/YYYY-MM-DD` returns exactly one announcement day incl. cross-lists — closes the Monday gap of `pastweek`. From any arxiv.org tab one async IIFE can `fetch` every weekday's catchup plus each `/abs/<id>` in `Promise.all` (~10 s).
 - Reachable cold via `www.arxiv.org` (the bare host sometimes doesn't surface in search). Day-bucketed; use `/list/cs.DB/<month>` if `/recent` is stale. `/abs/<id>` gives `[Submitted on …]` plus `blockquote.abstract` for the gist.
-- Listing **pagination needs an in-page fetch**: `?skip=50&show=50` is stripped on redirect by both `web_fetch` and browser `navigate`, so every request serves page 1 — run `fetch()`+`DOMParser` from inside the already-loaded listing page. `export.arxiv.org/api/query` returned zero bytes (no error) — don't rely on it. No announcements Sat/Sun, so the last two days of a Mon–Sun window are structurally under-covered.
+- Listing **pagination needs an in-page fetch**: `?skip=50&show=50` is stripped on redirect by both `web_fetch` and browser `navigate`, so every request serves page 1 — run `fetch()`+`DOMParser` from inside the already-loaded listing page. `export.arxiv.org/api/query` returned zero bytes (no error) — don't rely on it. No announcements Sat/Sun, so the last two days of a Mon–Sun window are structurally under-covered. PVLDB issues: DBWorld's `dbworld.sigmod.org/browse.html` links a listserv message with the issue's TOC; `www.vldb.org/pvldb/volumes/<vol>/paper/<URL-encoded title>` pages carry abstracts, all readable via one same-origin `Promise.all` from a vldb.org tab.
 ## Qiita
 - From any qiita.com tab, same-origin `fetch('/api/v2/tags/postgresql/items?per_page=60')` returns JSON (created_at, title, url, user, likes, markdown body) — windowable; the tag Atom feed only carries ~4 items.
 ## Habr hub
@@ -54,6 +54,6 @@ access this run → write nothing here.
 - PGConf.EU: `2026.pgconf.eu/schedule/` overflows the fetch limit (~56 KB) — the overflow file the tool reports is readable with the host `Read` tool, which is cheaper than a browser pass.
 - Browser-only despite looking plain: `heise.de/thema/*` (consent shell), `pingkai.cn/tidbcommunity/blog`, `stormatics.tech/blogs/*` (all return empty bodies to `web_fetch`).
 - Conference schedules (confbase.io) are a JS iframe embed; navigate the browser straight to the iframe src `https://confbase.io/embed/<slug>/<year>/schedule?theme=dark` and `get_page_text` — the WordPress page itself fetches but the talk list needs the browser.
-- `postgresweekly.com/latest` redirects to the real issue; `/issues/latest` errors. `api.github.com` works same-origin from any page (CORS *) for release dates, but is CSP-blocked from some vendor pages (e.g. planetscale.com).
+- `postgresweekly.com/latest` redirects to the real issue; `/issues/latest` errors. `api.github.com` works same-origin from any page (CORS *) for release dates, but is CSP-blocked from some vendor pages (e.g. planetscale.com) and rate-limits after ~25 calls — then read `relative-time[datetime]` from the HTML release pages.
 ## Open
 - No public Telegram/Matrix DB channel has been found yet worth pinning — searches keep returning marketing aggregators only.

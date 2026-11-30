@@ -140,303 +140,16 @@
    "created_n": 37,
    "closed_n": 17,
    "net": 20
+  },
+  {
+   "week": "2026-11-09",
+   "cf": "PG20-3 (#62) In Progress; PG20-4 (#63) OPEN",
+   "created_n": 30,
+   "closed_n": 17,
+   "net": 13
   }
  ],
  "weeks": [
-  {
-   "week": "2026-11-09",
-   "cf": "PG20-3 (#62) In Progress 2026-11-01..11-30; PG20-4 (#63) OPEN (2027-01-01..01-31), receiving all new entries",
-   "captured_at": "2026-11-16",
-   "window": "2026-11-09 .. 2026-11-15",
-   "truncated": "Complete, not lower bounds. created = sequential patch-ID walk from 7612: 7612-7641 (30) created 2026-11-09 07:16 .. 2026-11-15 08:07 (CF timestamps), all filed into PG20-4; 7642-7643 created 2026-11-16 (next week); 7644+ 404. closed/RfC = History of every patch listed in #60 (26), #61 (539), #62 (689), #63 (80) plus new IDs - 963 unique pages, 0 fetch errors - filtered to events dated 2026-11-09..11-15. Moves in window: 6440, 6763, 6765, 6781 PG20-3->PG20-4; 6274, 6676 PG20-1->PG20-4; 7580 Drafts->PG20-4; 7586, 7588, 7596, 7603, 7616 PG20-4->PG20-3 (then committed).",
-   "queue_at_scan": {
-    "needs_review": 373,
-    "waiting_on_author": 50,
-    "ready_for_committer": 125,
-    "committed": 91,
-    "moved_to_next_cf": 29,
-    "rejected": 1,
-    "returned_with_feedback": 1,
-    "withdrawn": 19,
-    "total": 689,
-    "active": 548,
-    "note": "#62 PG20-3 figures at 2026-11-16 ~04:00 CET. #63 PG20-4: NR 57 / WoA 1 / RfC 11 / Moved 6 / Withdrawn 5 / total 80 (active 69, incl. 2 entries created Nov 16)."
-   },
-   "created_n": 30,
-   "closed_n": 17,
-   "ready_for_committer_n": 22,
-   "net": 13,
-   "highlight": {
-    "id": "7641",
-    "title": "Speed up hash join builds by linking tuples into buckets in groups",
-    "by": "Tatsuya Kawata",
-    "gist": "prefetch bucket header, link queued tuples 32 at a time once bucket array >= 512 kB; 3M-row build 743 -> 479 ms; grouping alone gives most of the gain"
-   },
-   "created": [
-    {
-     "id": "7612",
-     "title": "Clarify wait versus poll behavior in ExecAppendAsyncEventWait",
-     "by": "Chao Li"
-    },
-    {
-     "id": "7613",
-     "title": "Timing issue in pg_basebackup",
-     "by": "Jesper St John"
-    },
-    {
-     "id": "7614",
-     "title": "XMLConcat() and XMLRoot() silently drop xml values with an invalid declaration",
-     "by": "Jim Jones"
-    },
-    {
-     "id": "7615",
-     "title": "Eliminate redundant outer-join clone clauses after constant propagation",
-     "by": "Tender Wang"
-    },
-    {
-     "id": "7616",
-     "title": "postgres_fdw: Fix initialization bug in InitPgFdwOptions",
-     "by": "Lucas Jeffrey"
-    },
-    {
-     "id": "7617",
-     "title": "Keep TIDBitmap pagetable memory across bitmap scans",
-     "by": "Greg Burd"
-    },
-    {
-     "id": "7618",
-     "title": "Backend crash in expanded_record_info function",
-     "by": "Tender Wang"
-    },
-    {
-     "id": "7619",
-     "title": "Avoid redundant BitmapAnd with a clauseless partial index",
-     "by": "Krishna Sarabu"
-    },
-    {
-     "id": "7620",
-     "title": "Fix interval input at minimum signed field values",
-     "by": "Tinh Tran"
-    },
-    {
-     "id": "7621",
-     "title": "Fix jsonpath printing of operations followed by an accessor",
-     "by": "Ishjaap Singh"
-    },
-    {
-     "id": "7622",
-     "title": "XMLElement() and XMLForest() embed the XML declaration of xml arguments",
-     "by": "Jim Jones"
-    },
-    {
-     "id": "7623",
-     "title": "Injection point: fix race condition between attach and cleanup",
-     "by": "Hayato Kuroda"
-    },
-    {
-     "id": "7624",
-     "title": "Match jsonpath variable names exactly when checking mutability",
-     "by": "Tomás Senart"
-    },
-    {
-     "id": "7625",
-     "title": "Autovacuum freeze scores wrap around for just-vacuumed tables",
-     "by": "Baji Shaik"
-    },
-    {
-     "id": "7626",
-     "title": "Assertion failure in update_local_synced_slot(), slotsync.c:364",
-     "by": "Zhijie Hou"
-    },
-    {
-     "id": "7627",
-     "title": "XML functions can exhaust backend memory with libxml2 < 2.11",
-     "by": "Jim Jones"
-    },
-    {
-     "id": "7628",
-     "title": "run pgindent in CI",
-     "by": "Peter Eisentraut"
-    },
-    {
-     "id": "7629",
-     "title": "Hash index: stop registering pin-only bucket pages in WAL (remove REGBUF_NO_CHANGE)",
-     "by": "Greg Burd"
-    },
-    {
-     "id": "7630",
-     "title": "Doc: standardise cleartext and plain text terms",
-     "by": "Karen Jex"
-    },
-    {
-     "id": "7631",
-     "title": "improvements / reworks for FDW insert batching",
-     "by": "Tomas Vondra"
-    },
-    {
-     "id": "7632",
-     "title": "transaction_timeout is not enforced during ClientWrite",
-     "by": "Jingtang Zhang"
-    },
-    {
-     "id": "7633",
-     "title": "BUG #19807: CHECK constraint not enforced on partitioned table when partition overrides a virtual generated column",
-     "by": "Dilip Kumar"
-    },
-    {
-     "id": "7634",
-     "title": "BUG #19817: CREATE UNIQUE INDEX on a partitioned table can silently attach an invalid, not-ready child index",
-     "by": "Dilip Kumar"
-    },
-    {
-     "id": "7635",
-     "title": "Wrong varnullingrels for MERGE into a trigger-updatable view",
-     "by": "Tender Wang"
-    },
-    {
-     "id": "7636",
-     "title": "CREATE SCHEMA still resolves unqualified type names in pg_temp",
-     "by": "Ayoub Kazar"
-    },
-    {
-     "id": "7637",
-     "title": "Partitioned index marked valid while a partition is pending detach",
-     "by": "shihao zhong"
-    },
-    {
-     "id": "7638",
-     "title": "Hash index corruption and CLOG lookup errors",
-     "by": "shihao zhong"
-    },
-    {
-     "id": "7639",
-     "title": "Checkpoints stuck after a failed bulk write",
-     "by": "shihao zhong"
-    },
-    {
-     "id": "7640",
-     "title": "pg_upgrade --check: catch stored settings the new cluster rejects",
-     "by": "shihao zhong"
-    },
-    {
-     "id": "7641",
-     "title": "Speed up hash join builds by linking tuples into buckets in groups",
-     "by": "Tatsuya Kawata"
-    }
-   ],
-   "closed": [
-    {
-     "id": "7153",
-     "title": "Add memory/disk usage for Function Scan nodes in EXPLAIN",
-     "status": "Committed"
-    },
-    {
-     "id": "7365",
-     "title": "ATTACH PARTITION cost grows linearly with pg_constraint size (seqscan in CloneFkReferenced)",
-     "status": "Committed"
-    },
-    {
-     "id": "7400",
-     "title": "[PG19]Wrong results from NOT NULL-based expression simplification",
-     "status": "Committed"
-    },
-    {
-     "id": "7421",
-     "title": "[PG19]Wrong results from Memoize with a nondeterministic collation",
-     "status": "Committed"
-    },
-    {
-     "id": "7448",
-     "title": "[PG19]Eager aggregation runs a volatile join clause once per group",
-     "status": "Committed"
-    },
-    {
-     "id": "7455",
-     "title": "Incorrect CONTEXT reported for errors from parallel apply worker and repack worker",
-     "status": "Committed"
-    },
-    {
-     "id": "7478",
-     "title": "Reject unlogged relations in contrib during recovery",
-     "status": "Committed"
-    },
-    {
-     "id": "7532",
-     "title": "WAL record CRC calculated incorrectly because of underlying buffer modification",
-     "status": "Committed"
-    },
-    {
-     "id": "7586",
-     "title": "BUG #19802: MERGE into a partitioned table fails with SubPlan found with no parent plan",
-     "status": "Committed"
-    },
-    {
-     "id": "7588",
-     "title": "doc: Fix pg_combinebackup's description of --sync-method",
-     "status": "Committed"
-    },
-    {
-     "id": "7596",
-     "title": "MERGE fails with RETURNING when an excluded inheritance parent has an extra-column child",
-     "status": "Committed"
-    },
-    {
-     "id": "7603",
-     "title": "file_fdw: Fix ANALYZE does not enforce REJECT_LIMIT with on_error 'ignore'",
-     "status": "Committed"
-    },
-    {
-     "id": "7616",
-     "title": "postgres_fdw: Fix initialization bug in InitPgFdwOptions",
-     "status": "Committed"
-    },
-    {
-     "id": "6449",
-     "title": "BUG #19382: Server crash at __nss_database_lookup",
-     "status": "Withdrawn"
-    },
-    {
-     "id": "6444",
-     "title": "[duplicate of CF 6445] Set 1s WaitLatch timeout if standby limit has expired",
-     "status": "Withdrawn"
-    },
-    {
-     "id": "7610",
-     "title": "psql: Complete INDEX after REPACK USING",
-     "status": "Withdrawn"
-    },
-    {
-     "id": "4884",
-     "title": "Fix rare recovery shutdown hang",
-     "status": "Returned with feedback"
-    }
-   ],
-   "rfc": [
-    "7186",
-    "6828",
-    "7285",
-    "7337",
-    "7372",
-    "7404",
-    "7416",
-    "7417",
-    "7420",
-    "7457",
-    "7472",
-    "7477",
-    "7508",
-    "7534",
-    "7537",
-    "7596",
-    "7573",
-    "7597",
-    "7611",
-    "7625",
-    "7630",
-    "7635"
-   ],
-   "fate_of_prior": "#7578 (last week's highlight, frozen-ID refresh): no status change in window."
-  },
   {
    "week": "2026-11-16",
    "cf": "PG20-3 (#62) In Progress 2026-11-01..11-30; PG20-4 (#63) OPEN (2027-01-01..01-31), receiving new entries",
@@ -844,6 +557,487 @@
     "7671"
    ],
    "fate_of_prior": "7641 (hash join build grouping, Tatsuya Kawata): still Needs review in PG20-4, no History events and no list replies in window."
+  },
+  {
+   "week": "2026-11-23",
+   "cf": "PG20-3 (#62) In Progress 2026-11-01..11-30 (last day = capture day, not yet closed); PG20-4 (#63) OPEN (2027-01-01..01-31), receiving new entries; next: PG20-Final (no CF number yet, /64/ 404)",
+   "captured_at": "2026-11-30",
+   "window": "2026-11-23 .. 2026-11-29",
+   "truncated": "Complete, not lower bounds. created = sequential patch-ID walk from 7687: 7687-7755 (69) created 2026-11-23 07:05 .. 2026-11-29 15:18 (CF timestamps); 7756-7759 created 2026-11-30 (next week); 7760+ 404. 65 filed into PG20-4; 7691 (duplicate of 7690) moved to PG20-Drafts; 7753, 7754 filed straight into PG20-3; 7705 moved to PG20-3 and committed. 9 of the 69 (7716-7724) are bug fixes one contributor filed within 5 minutes on Nov 26. closed/RfC = History of every patch listed in #60 (28), #61 (539), #62 (703), #63 (210) plus new IDs - 1114 unique pages, 0 fetch errors - filtered to events dated 2026-11-23..11-29. 6757 was closed Rejected 11-23 then Committed 11-24 (counted once, committed). 7368 closed Committed 2026-11-30 03:46 (next week). Moves in window: 6088, 6397, 6272, 7499 PG20-3->PG20-4; 6988 PG20-2->PG20-4; 6301 PG20-1->PG20-4; 5826 PG19-1->PG20-4; 6321 PG19-Final->PG20-4; 7669, 7676, 7682, 7705 PG20-4->PG20-3 (then committed); 7691 PG20-4->PG20-Drafts. 7692 counted, author blanked (owner).",
+   "queue_at_scan": {
+    "needs_review": 341,
+    "waiting_on_author": 45,
+    "ready_for_committer": 132,
+    "committed": 124,
+    "moved_to_next_cf": 38,
+    "rejected": 1,
+    "returned_with_feedback": 1,
+    "withdrawn": 21,
+    "total": 703,
+    "active": 518,
+    "note": "#62 PG20-3 figures at 2026-11-30 (its last day). #63 PG20-4: NR 162 / WoA 3 / RfC 17 / Moved 19 / Rejected 1 / Withdrawn 8 / total 210 (active 182, incl. 4 entries created Nov 30). #60 Drafts: NR 15 / WoA 8 / RfC 2 / Withdrawn 3 / total 28. #62 committed 110 -> 124 = 13 in-window commits + 7368 on Nov 30."
+   },
+   "created_n": 69,
+   "closed_n": 16,
+   "committed_n": 13,
+   "withdrawn_n": 2,
+   "rejected_n": 1,
+   "ready_for_committer_n": 16,
+   "net": 53,
+   "highlight": {
+    "id": "7755",
+    "title": "Avoid copying tuples that a bounded sort will discard",
+    "by": "Chengpeng Yan",
+    "gist": "top-N heapsort copies every input before comparing with the heap root; patch compares the leading key first and copies only possible keepers (idea from Andres Freund, pointed out by John Naylor). 1M rows, M4 Max: SELECT * ORDER BY col LIMIT 10 narrow 21.7 -> 14.9 ms (1.46x), wide 33.9 -> 25.4 (1.33x); text col in C collation 34.2 -> 24.2 (1.41x); worst case (reverse order, every row kept) 4-6% slower"
+   },
+   "created": [
+    {
+     "id": "7687",
+     "title": "Avoid orphaning buffers when a relation's file is missing",
+     "by": "Adam Lee"
+    },
+    {
+     "id": "7688",
+     "title": "Fix relation statistics around transactional TRUNCATE",
+     "by": "Bertrand Drouvot"
+    },
+    {
+     "id": "7689",
+     "title": "Skip tuplecid cleanup scan when aborted subxacts have no catalog changes",
+     "by": "Ayush Tiwari, Rajesh Kumar Thandapani"
+    },
+    {
+     "id": "7690",
+     "title": "Distinguish EOF from a read error when loading the relcache init file",
+     "by": "Evgeniy Gorbanev"
+    },
+    {
+     "id": "7691",
+     "title": "Distinguish EOF from a read error when loading the relcache init file (duplicate record, moved to PG20-Drafts)",
+     "by": "Evgeniy Gorbanev"
+    },
+    {
+     "id": "7692",
+     "title": "Show 'Rows Removed by Filter' with two fractional digits in EXPLAIN",
+     "by": ""
+    },
+    {
+     "id": "7693",
+     "title": "pg_rewind and hint bits leads to visibility corruption",
+     "by": "Jan Nidzwetzki"
+    },
+    {
+     "id": "7694",
+     "title": "Make jsonpath input report out-of-range numbers softly",
+     "by": "Ishjaap Singh"
+    },
+    {
+     "id": "7695",
+     "title": "Allow extensions to define tablespace options",
+     "by": "Zsolt Parragi"
+    },
+    {
+     "id": "7696",
+     "title": "EXPLAIN ANALYZE CREATE TABLE AS EXECUTE runs non-SELECT prepared statements",
+     "by": "Zsolt Parragi"
+    },
+    {
+     "id": "7697",
+     "title": "Preserve statistics targets with ALTER TABLE ALTER COLUMN TYPE",
+     "by": "Zsolt Parragi"
+    },
+    {
+     "id": "7698",
+     "title": "Long reloption values are truncated by pg_dump and pg_get_indexdef()",
+     "by": "Zsolt Parragi"
+    },
+    {
+     "id": "7699",
+     "title": "Event triggers and the commands embedded in CREATE SCHEMA",
+     "by": "Zsolt Parragi"
+    },
+    {
+     "id": "7700",
+     "title": "Preserve presorted ORDER BY keys when reordering DISTINCT ON keys",
+     "by": "Tender Wang"
+    },
+    {
+     "id": "7701",
+     "title": "table-write trigger can bypass ATPrepChangePersistence",
+     "by": "Hayato Kuroda, Ajin Cherian"
+    },
+    {
+     "id": "7702",
+     "title": "psql: Complete GRANTED BY in GRANT and REVOKE",
+     "by": "Neil Chen"
+    },
+    {
+     "id": "7703",
+     "title": "CYCLE over calculates windows functions",
+     "by": "Kirill Reshke"
+    },
+    {
+     "id": "7704",
+     "title": "Add CHECK_FOR_INTERRUPTS() to XPath result serialisation",
+     "by": "Jim Jones"
+    },
+    {
+     "id": "7705",
+     "title": "Fix assert failure in composite type dependency check for index expr",
+     "by": "Zhijie Hou"
+    },
+    {
+     "id": "7706",
+     "title": "OOM kill in xmlelement() with large arrays",
+     "by": "Jim Jones"
+    },
+    {
+     "id": "7707",
+     "title": "Use the table AM relation_size callback in the SQL size functions",
+     "by": "Aidar Imamov"
+    },
+    {
+     "id": "7708",
+     "title": "Report each commit's WAL position to the client",
+     "by": "Colin McDonnell"
+    },
+    {
+     "id": "7709",
+     "title": "Build subquery RTEs directly for ANY sublinks",
+     "by": "Dongpo Liu"
+    },
+    {
+     "id": "7710",
+     "title": "Update checkpointer config even during fast checkpoint",
+     "by": "Ants Aasma, Aleksandr Korchak"
+    },
+    {
+     "id": "7711",
+     "title": "Postmaster PANIC on a standby with slot synchronization enabled",
+     "by": "Adesh Thakare"
+    },
+    {
+     "id": "7712",
+     "title": "Fix leftover data handling and simplify read conditions in copy_read_data()",
+     "by": "Chao Li"
+    },
+    {
+     "id": "7713",
+     "title": "pg_commit_ts pages can be written before WAL is flushed",
+     "by": "Ayush Tiwari"
+    },
+    {
+     "id": "7714",
+     "title": "Reuse the HMAC key across the iterations of scram_SaltedPassword()",
+     "by": "Matt Mochalkin"
+    },
+    {
+     "id": "7715",
+     "title": "Fix CYCLE clause deparsing and dump/restore",
+     "by": "Nikhil Sontakke"
+    },
+    {
+     "id": "7716",
+     "title": "Support I/O coercion when comparing foreign key values (bug #19875)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7717",
+     "title": "Fix memory leak of skip array elements across btrescan (bug #19917)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7718",
+     "title": "Fix unprocessed inval messages error after ALTER DOMAIN ... DROP CONSTRAINT (bugs #19790, #19919)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7719",
+     "title": "Report COPY FROM command and type before opening the file (bug #19879)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7720",
+     "title": "pg_restore: Reject an empty -F format argument (bug #19891)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7721",
+     "title": "Let DECLARE CURSOR read trigger transition tables (bug #19902)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7722",
+     "title": "pg_receivewal: Skip a completed LZ4 segment whose frame is truncated (bug #19890)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7723",
+     "title": "pg_upgrade: Don't run the not-null inheritance check on v18 clusters (bug #19928)",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7724",
+     "title": "btree_gist: Don't report overflow for <-> on same-sign infinite intervals",
+     "by": "Raja Sai pranav"
+    },
+    {
+     "id": "7725",
+     "title": "BUG #19952: psql \\d+ omits nondefault replica identity for partitioned tables",
+     "by": "Srinath Reddy"
+    },
+    {
+     "id": "7726",
+     "title": "Fix deparsing of SUBSTRING SIMILAR with an operator as first argument",
+     "by": "SeongJun Shin"
+    },
+    {
+     "id": "7727",
+     "title": "Preserve tablespace of exclusion constraint indexes in ALTER TYPE",
+     "by": "SeongJun Shin"
+    },
+    {
+     "id": "7728",
+     "title": "[PATCH 0/1] Put presorted aggregate sort keys first in Aggregate",
+     "by": "Xiangxin Zeng"
+    },
+    {
+     "id": "7729",
+     "title": "Fix race between copying and dropping a replication slot",
+     "by": "Zhijie Hou"
+    },
+    {
+     "id": "7730",
+     "title": "Normalize RelabelTypes after stripping PlaceHolderVars",
+     "by": "Zizhuan Liu"
+    },
+    {
+     "id": "7731",
+     "title": "compiler attribute alloc_size",
+     "by": "Peter Eisentraut"
+    },
+    {
+     "id": "7732",
+     "title": "Improve tab completion after CREATE INDEX key list",
+     "by": "Taiki Koshino"
+    },
+    {
+     "id": "7733",
+     "title": "Improve tab completion for CREATE DOMAIN without AS",
+     "by": "Taiki Koshino"
+    },
+    {
+     "id": "7734",
+     "title": "pg_receivewal doesn't truncate compressed WAL files on restart",
+     "by": "Ayush Tiwari"
+    },
+    {
+     "id": "7735",
+     "title": "Share WAL summary filtering logic",
+     "by": "Ayush Tiwari"
+    },
+    {
+     "id": "7736",
+     "title": "CYCLE over calculates windows functions (duplicate of 7703, rejected)",
+     "by": "Kirill Reshke"
+    },
+    {
+     "id": "7737",
+     "title": "postgres_fdw: FOR UPDATE over a pushed-down join ignores a pseudoconstant qual",
+     "by": "Nitin Motiani"
+    },
+    {
+     "id": "7738",
+     "title": "Backend goes in infinite loop when a GUC_REPORT value can't be converted to client_encoding",
+     "by": "Rucha Kulkarni"
+    },
+    {
+     "id": "7739",
+     "title": "doc: corrections for commands that are not MVCC-safe (REPACK CONCURRENTLY, pg_dump, REFRESH MATERIALIZED VIEW)",
+     "by": "Dave Sharpe"
+    },
+    {
+     "id": "7740",
+     "title": "REPACK (CONCURRENTLY) fails during parallel build of exclusion constraint indexes",
+     "by": "Zhijie Hou"
+    },
+    {
+     "id": "7741",
+     "title": "logical decoding: removing change_useless_for_repack()",
+     "by": "Antonin Houska"
+    },
+    {
+     "id": "7742",
+     "title": "GetNewOidWithIndex() can reuse a TOAST value ID while its chunks are still in the heap",
+     "by": "Xnerv Wang"
+    },
+    {
+     "id": "7743",
+     "title": "Mark command ID used in PrepareInvalidationState()",
+     "by": "Pavan Krishna Rampalli"
+    },
+    {
+     "id": "7744",
+     "title": "pg_rewind reports \"no rewind required\" due to stale minRecoveryPoint",
+     "by": "Jan Nidzwetzki"
+    },
+    {
+     "id": "7745",
+     "title": "pg_rewind --source-pgdata ignores minRecoveryPoint of a stopped standby",
+     "by": "Jan Nidzwetzki"
+    },
+    {
+     "id": "7746",
+     "title": "Fix unrecognized scankey subtype error with SP-GiST exclusion constraints",
+     "by": "Zhijie Hou"
+    },
+    {
+     "id": "7747",
+     "title": "Fix GIN pending cleanup race",
+     "by": "Kirill Reshke"
+    },
+    {
+     "id": "7748",
+     "title": "BUG #19825: JSON_VALUE(... RETURNING <domain over json/jsonb>) loses the re-quoting of scalar strings (title truncated)",
+     "by": "Ishjaap Singh"
+    },
+    {
+     "id": "7749",
+     "title": "Restrict postgres_fdw/dblink passfile to user mappings",
+     "by": "Stepan Neretin"
+    },
+    {
+     "id": "7750",
+     "title": "BUG #19789: \"expression not found in statistics object\" for a boolean domain column in an MCV statistics object",
+     "by": "Matheus Alcantara"
+    },
+    {
+     "id": "7751",
+     "title": "Preserve conflict log table during upgrade",
+     "by": "vigneshwaran C"
+    },
+    {
+     "id": "7752",
+     "title": "Add statistics refresh materialized view",
+     "by": "Rafia Sabih"
+    },
+    {
+     "id": "7753",
+     "title": "update_deleted lookup assumes heap tuple slots",
+     "by": "Andrew Dunstan"
+    },
+    {
+     "id": "7754",
+     "title": "Table AM callback for logical decoding support (REPACK CONCURRENTLY)",
+     "by": "Andrew Dunstan"
+    },
+    {
+     "id": "7755",
+     "title": "Avoid copying tuples that a bounded sort will discard",
+     "by": "Chengpeng Yan"
+    }
+   ],
+   "closed": [
+    {
+     "id": "6757",
+     "title": "Avoid unnecessary StringInfo allocation in tablesync COPY buffer",
+     "status": "Committed"
+    },
+    {
+     "id": "7012",
+     "title": "pg_dump: ALTER INDEX SET STATISTICS missing for index-backed constraints",
+     "status": "Committed"
+    },
+    {
+     "id": "7151",
+     "title": "Let OpenSSL auto-select DH parameters by default",
+     "status": "Committed"
+    },
+    {
+     "id": "7176",
+     "title": "BUG #19631: currtid2() on a view with GROUP BY ctid crashes with XX000",
+     "status": "Committed"
+    },
+    {
+     "id": "6445",
+     "title": "Set 1s WaitLatch timeout if standby limit has expired in ResolveRecoveryConflict",
+     "status": "Committed"
+    },
+    {
+     "id": "7388",
+     "title": "Add ASCII fast path to Unicode normalization functions",
+     "status": "Committed"
+    },
+    {
+     "id": "7498",
+     "title": "Use-after-free of a shared Path in add_path()/add_partial_path()",
+     "status": "Committed"
+    },
+    {
+     "id": "7517",
+     "title": "Fix for btree_gist 'infinity' into a GiST index on date",
+     "status": "Committed"
+    },
+    {
+     "id": "7564",
+     "title": "Columns assigned by MERGE can be dropped from SQL-standard function bodies",
+     "status": "Committed"
+    },
+    {
+     "id": "7669",
+     "title": "pg_restore fails on extracted tar archives with large objects",
+     "status": "Committed"
+    },
+    {
+     "id": "7676",
+     "title": "pg_input_is_valid() reuses the first type name inside a PL/pgSQL loop",
+     "status": "Committed"
+    },
+    {
+     "id": "7682",
+     "title": "Fix standby logical slot creation during dynamic logical decoding activation",
+     "status": "Committed"
+    },
+    {
+     "id": "7705",
+     "title": "Fix assert failure in composite type dependency check for index expr",
+     "status": "Committed"
+    },
+    {
+     "id": "7618",
+     "title": "Backend crash in expanded_record_info function",
+     "status": "Withdrawn"
+    },
+    {
+     "id": "7648",
+     "title": "Hash aggregation shows only the last execution's stats for parallel workers",
+     "status": "Withdrawn"
+    },
+    {
+     "id": "7736",
+     "title": "CYCLE over calculates windows functions (duplicate of 7703)",
+     "status": "Rejected"
+    }
+   ],
+   "rfc": [
+    "6837",
+    "7690",
+    "7691",
+    "7150",
+    "7016",
+    "7629",
+    "7459",
+    "7476",
+    "7350",
+    "7151",
+    "7471",
+    "7527",
+    "7401",
+    "7720",
+    "7733",
+    "7593"
+   ],
+   "fate_of_prior": "7666 (hash join bucket size from joint ndistinct, He Kuang): still Needs review in PG20-4, no History events in window, latest email 2026-11-19 (no list replies in window)."
   }
  ]
 }

@@ -4129,5 +4129,299 @@
    "7502": "Needs review; reviewers Etsuro Fujita, Nazneen Jafri; latest mail 2026-10-27; no activity in window",
    "7532": "Needs review; new mail thread attached by Greg Burd 2026-11-03"
   }
+ },
+ {
+  "week": "2026-11-09",
+  "cf": "PG20-3 (#62) In Progress 2026-11-01..11-30; PG20-4 (#63) OPEN (2027-01-01..01-31), receiving all new entries",
+  "captured_at": "2026-11-16",
+  "window": "2026-11-09 .. 2026-11-15",
+  "truncated": "Complete, not lower bounds. created = sequential patch-ID walk from 7612: 7612-7641 (30) created 2026-11-09 07:16 .. 2026-11-15 08:07 (CF timestamps), all filed into PG20-4; 7642-7643 created 2026-11-16 (next week); 7644+ 404. closed/RfC = History of every patch listed in #60 (26), #61 (539), #62 (689), #63 (80) plus new IDs - 963 unique pages, 0 fetch errors - filtered to events dated 2026-11-09..11-15. Moves in window: 6440, 6763, 6765, 6781 PG20-3->PG20-4; 6274, 6676 PG20-1->PG20-4; 7580 Drafts->PG20-4; 7586, 7588, 7596, 7603, 7616 PG20-4->PG20-3 (then committed).",
+  "queue_at_scan": {
+   "needs_review": 373,
+   "waiting_on_author": 50,
+   "ready_for_committer": 125,
+   "committed": 91,
+   "moved_to_next_cf": 29,
+   "rejected": 1,
+   "returned_with_feedback": 1,
+   "withdrawn": 19,
+   "total": 689,
+   "active": 548,
+   "note": "#62 PG20-3 figures at 2026-11-16 ~04:00 CET. #63 PG20-4: NR 57 / WoA 1 / RfC 11 / Moved 6 / Withdrawn 5 / total 80 (active 69, incl. 2 entries created Nov 16)."
+  },
+  "created_n": 30,
+  "closed_n": 17,
+  "ready_for_committer_n": 22,
+  "net": 13,
+  "highlight": {
+   "id": "7641",
+   "title": "Speed up hash join builds by linking tuples into buckets in groups",
+   "by": "Tatsuya Kawata",
+   "gist": "prefetch bucket header, link queued tuples 32 at a time once bucket array >= 512 kB; 3M-row build 743 -> 479 ms; grouping alone gives most of the gain"
+  },
+  "created": [
+   {
+    "id": "7612",
+    "title": "Clarify wait versus poll behavior in ExecAppendAsyncEventWait",
+    "by": "Chao Li"
+   },
+   {
+    "id": "7613",
+    "title": "Timing issue in pg_basebackup",
+    "by": "Jesper St John"
+   },
+   {
+    "id": "7614",
+    "title": "XMLConcat() and XMLRoot() silently drop xml values with an invalid declaration",
+    "by": "Jim Jones"
+   },
+   {
+    "id": "7615",
+    "title": "Eliminate redundant outer-join clone clauses after constant propagation",
+    "by": "Tender Wang"
+   },
+   {
+    "id": "7616",
+    "title": "postgres_fdw: Fix initialization bug in InitPgFdwOptions",
+    "by": "Lucas Jeffrey"
+   },
+   {
+    "id": "7617",
+    "title": "Keep TIDBitmap pagetable memory across bitmap scans",
+    "by": "Greg Burd"
+   },
+   {
+    "id": "7618",
+    "title": "Backend crash in expanded_record_info function",
+    "by": "Tender Wang"
+   },
+   {
+    "id": "7619",
+    "title": "Avoid redundant BitmapAnd with a clauseless partial index",
+    "by": "Krishna Sarabu"
+   },
+   {
+    "id": "7620",
+    "title": "Fix interval input at minimum signed field values",
+    "by": "Tinh Tran"
+   },
+   {
+    "id": "7621",
+    "title": "Fix jsonpath printing of operations followed by an accessor",
+    "by": "Ishjaap Singh"
+   },
+   {
+    "id": "7622",
+    "title": "XMLElement() and XMLForest() embed the XML declaration of xml arguments",
+    "by": "Jim Jones"
+   },
+   {
+    "id": "7623",
+    "title": "Injection point: fix race condition between attach and cleanup",
+    "by": "Hayato Kuroda"
+   },
+   {
+    "id": "7624",
+    "title": "Match jsonpath variable names exactly when checking mutability",
+    "by": "Tomás Senart"
+   },
+   {
+    "id": "7625",
+    "title": "Autovacuum freeze scores wrap around for just-vacuumed tables",
+    "by": "Baji Shaik"
+   },
+   {
+    "id": "7626",
+    "title": "Assertion failure in update_local_synced_slot(), slotsync.c:364",
+    "by": "Zhijie Hou"
+   },
+   {
+    "id": "7627",
+    "title": "XML functions can exhaust backend memory with libxml2 < 2.11",
+    "by": "Jim Jones"
+   },
+   {
+    "id": "7628",
+    "title": "run pgindent in CI",
+    "by": "Peter Eisentraut"
+   },
+   {
+    "id": "7629",
+    "title": "Hash index: stop registering pin-only bucket pages in WAL (remove REGBUF_NO_CHANGE)",
+    "by": "Greg Burd"
+   },
+   {
+    "id": "7630",
+    "title": "Doc: standardise cleartext and plain text terms",
+    "by": "Karen Jex"
+   },
+   {
+    "id": "7631",
+    "title": "improvements / reworks for FDW insert batching",
+    "by": "Tomas Vondra"
+   },
+   {
+    "id": "7632",
+    "title": "transaction_timeout is not enforced during ClientWrite",
+    "by": "Jingtang Zhang"
+   },
+   {
+    "id": "7633",
+    "title": "BUG #19807: CHECK constraint not enforced on partitioned table when partition overrides a virtual generated column",
+    "by": "Dilip Kumar"
+   },
+   {
+    "id": "7634",
+    "title": "BUG #19817: CREATE UNIQUE INDEX on a partitioned table can silently attach an invalid, not-ready child index",
+    "by": "Dilip Kumar"
+   },
+   {
+    "id": "7635",
+    "title": "Wrong varnullingrels for MERGE into a trigger-updatable view",
+    "by": "Tender Wang"
+   },
+   {
+    "id": "7636",
+    "title": "CREATE SCHEMA still resolves unqualified type names in pg_temp",
+    "by": "Ayoub Kazar"
+   },
+   {
+    "id": "7637",
+    "title": "Partitioned index marked valid while a partition is pending detach",
+    "by": "shihao zhong"
+   },
+   {
+    "id": "7638",
+    "title": "Hash index corruption and CLOG lookup errors",
+    "by": "shihao zhong"
+   },
+   {
+    "id": "7639",
+    "title": "Checkpoints stuck after a failed bulk write",
+    "by": "shihao zhong"
+   },
+   {
+    "id": "7640",
+    "title": "pg_upgrade --check: catch stored settings the new cluster rejects",
+    "by": "shihao zhong"
+   },
+   {
+    "id": "7641",
+    "title": "Speed up hash join builds by linking tuples into buckets in groups",
+    "by": "Tatsuya Kawata"
+   }
+  ],
+  "closed": [
+   {
+    "id": "7153",
+    "title": "Add memory/disk usage for Function Scan nodes in EXPLAIN",
+    "status": "Committed"
+   },
+   {
+    "id": "7365",
+    "title": "ATTACH PARTITION cost grows linearly with pg_constraint size (seqscan in CloneFkReferenced)",
+    "status": "Committed"
+   },
+   {
+    "id": "7400",
+    "title": "[PG19]Wrong results from NOT NULL-based expression simplification",
+    "status": "Committed"
+   },
+   {
+    "id": "7421",
+    "title": "[PG19]Wrong results from Memoize with a nondeterministic collation",
+    "status": "Committed"
+   },
+   {
+    "id": "7448",
+    "title": "[PG19]Eager aggregation runs a volatile join clause once per group",
+    "status": "Committed"
+   },
+   {
+    "id": "7455",
+    "title": "Incorrect CONTEXT reported for errors from parallel apply worker and repack worker",
+    "status": "Committed"
+   },
+   {
+    "id": "7478",
+    "title": "Reject unlogged relations in contrib during recovery",
+    "status": "Committed"
+   },
+   {
+    "id": "7532",
+    "title": "WAL record CRC calculated incorrectly because of underlying buffer modification",
+    "status": "Committed"
+   },
+   {
+    "id": "7586",
+    "title": "BUG #19802: MERGE into a partitioned table fails with SubPlan found with no parent plan",
+    "status": "Committed"
+   },
+   {
+    "id": "7588",
+    "title": "doc: Fix pg_combinebackup's description of --sync-method",
+    "status": "Committed"
+   },
+   {
+    "id": "7596",
+    "title": "MERGE fails with RETURNING when an excluded inheritance parent has an extra-column child",
+    "status": "Committed"
+   },
+   {
+    "id": "7603",
+    "title": "file_fdw: Fix ANALYZE does not enforce REJECT_LIMIT with on_error 'ignore'",
+    "status": "Committed"
+   },
+   {
+    "id": "7616",
+    "title": "postgres_fdw: Fix initialization bug in InitPgFdwOptions",
+    "status": "Committed"
+   },
+   {
+    "id": "6449",
+    "title": "BUG #19382: Server crash at __nss_database_lookup",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "6444",
+    "title": "[duplicate of CF 6445] Set 1s WaitLatch timeout if standby limit has expired",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "7610",
+    "title": "psql: Complete INDEX after REPACK USING",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "4884",
+    "title": "Fix rare recovery shutdown hang",
+    "status": "Returned with feedback"
+   }
+  ],
+  "rfc": [
+   "7186",
+   "6828",
+   "7285",
+   "7337",
+   "7372",
+   "7404",
+   "7416",
+   "7417",
+   "7420",
+   "7457",
+   "7472",
+   "7477",
+   "7508",
+   "7534",
+   "7537",
+   "7596",
+   "7573",
+   "7597",
+   "7611",
+   "7625",
+   "7630",
+   "7635"
+  ],
+  "fate_of_prior": "#7578 (last week's highlight, frozen-ID refresh): no status change in window."
  }
 ]
