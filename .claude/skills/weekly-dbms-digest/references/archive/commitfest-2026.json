@@ -4423,5 +4423,413 @@
    "7635"
   ],
   "fate_of_prior": "#7578 (last week's highlight, frozen-ID refresh): no status change in window."
+ },
+ {
+  "week": "2026-11-16",
+  "cf": "PG20-3 (#62) In Progress 2026-11-01..11-30; PG20-4 (#63) OPEN (2027-01-01..01-31), receiving new entries",
+  "captured_at": "2026-11-23",
+  "window": "2026-11-16 .. 2026-11-22",
+  "truncated": "Complete, not lower bounds. created = sequential patch-ID walk from 7642: 7642-7686 (45) created 2026-11-16 01:30 .. 2026-11-22 18:20 (CF timestamps); 7687-7690 404. 44 filed into PG20-4 (7671 in PG20-Drafts, 7643 moved to PG20-3 and committed). closed/RfC = History of every patch listed in #60 (27), #61 (539), #62 (697), #63 (131) plus new IDs - 1038 unique pages, 0 fetch errors - filtered to events dated 2026-11-16..11-22. Moves in window: 5941, 6428, 6579, 6580, 7017 PG20-3->PG20-4; 6288, 6610, 6724, 7136 PG20-2->PG20-4; 7579, 7580, 7597, 7625, 7626, 7635, 7643, 7646 PG20-4->PG20-3 (then committed). 7662 counted, author blanked (owner).",
+  "queue_at_scan": {
+   "needs_review": 357,
+   "waiting_on_author": 46,
+   "ready_for_committer": 127,
+   "committed": 110,
+   "moved_to_next_cf": 34,
+   "rejected": 1,
+   "returned_with_feedback": 1,
+   "withdrawn": 21,
+   "total": 697,
+   "active": 530,
+   "note": "#62 PG20-3 figures at 2026-11-23. #63 PG20-4: NR 95 / WoA 3 / RfC 12 / Moved 14 / Withdrawn 7 / total 131 (active 110). #60 Drafts: NR 15 / WoA 8 / RfC 1 / Withdrawn 3 / total 27. #62 'committed' rose 91 -> 110 although 21 #62 closures were committed in window; the page summary is taken as authoritative."
+  },
+  "created_n": 45,
+  "closed_n": 26,
+  "ready_for_committer_n": 16,
+  "net": 19,
+  "highlight": {
+   "id": "7666",
+   "title": "Estimate hash join bucket size from the joint ndistinct of the hash keys",
+   "by": "He Kuang",
+   "gist": "without multivariate ndistinct stats, final_cost_hashjoin() divides by the largest single-column ndistinct while the row estimate multiplies selectivities; patch applies estimate_num_groups() to uncovered clauses (extended stats keep priority, min() only shrinks the bucket, semi/anti joins excluded); 1M x 1M three-key join priced 166,622,722 today and never chosen"
+  },
+  "created": [
+   {
+    "id": "7642",
+    "title": "Simplify parallel apply worker error reporting mechanism",
+    "by": "Hayato Kuroda"
+   },
+   {
+    "id": "7643",
+    "title": "Normalize numeric/bigint scientific notation after rounding",
+    "by": "Jianqiao Han"
+   },
+   {
+    "id": "7644",
+    "title": "[PATCH v1] Preserve implicit composite casts in ROW deparsing",
+    "by": "Sho Ito"
+   },
+   {
+    "id": "7645",
+    "title": "Columns added to a function's result type shift its column aliases",
+    "by": "Henson Choi"
+   },
+   {
+    "id": "7646",
+    "title": "Check interrupts while draining received WAL",
+    "by": "Nitin Jadhav"
+   },
+   {
+    "id": "7647",
+    "title": "Account for failed recovery prefetch advice",
+    "by": "Nitin Jadhav"
+   },
+   {
+    "id": "7648",
+    "title": "Hash aggregation shows only the last execution's stats for parallel workers",
+    "by": "Tatsuya Kawata"
+   },
+   {
+    "id": "7649",
+    "title": "Setting the number of digits after the decimal point with a psql's pset variable",
+    "by": "Guillaume Lelarge"
+   },
+   {
+    "id": "7650",
+    "title": "Rework: Enable fast default for domains with non-volatile constraints",
+    "by": "Chao Li"
+   },
+   {
+    "id": "7651",
+    "title": "Renamed columns of relations not in FROM break rules and functions",
+    "by": "Henson Choi"
+   },
+   {
+    "id": "7652",
+    "title": "Column alias lists of XMLTABLE and JSON_TABLE are not printed",
+    "by": "Henson Choi"
+   },
+   {
+    "id": "7653",
+    "title": "A JSON DEFAULT cast to a length-limited RETURNING type truncates after restore",
+    "by": "Henson Choi"
+   },
+   {
+    "id": "7654",
+    "title": "Fix FATAL when primary ends streaming with COPY 0",
+    "by": "Stepan Neretin"
+   },
+   {
+    "id": "7655",
+    "title": "Assert \"target_wal_endrec == divergerec\" in pg_rewind",
+    "by": "Stepan Neretin"
+   },
+   {
+    "id": "7656",
+    "title": "amcheck GIN duplicate PostingItem",
+    "by": "Stepan Neretin"
+   },
+   {
+    "id": "7657",
+    "title": "Incorrect CONTEXT reported for errors during REPACK CONCURRENTLY",
+    "by": "Hayato Kuroda"
+   },
+   {
+    "id": "7658",
+    "title": "Fix hash join costing when the inner side is provably unique",
+    "by": "kuang he"
+   },
+   {
+    "id": "7659",
+    "title": "Fix pg_dump of grouped large object ACLs granted by a non-owner",
+    "by": "Baji Shaik"
+   },
+   {
+    "id": "7660",
+    "title": "BUG #19911: Window aggregate over ROWS n FOLLOWING: \"unexpected end of tuplestore\" after spill",
+    "by": "Henson Choi"
+   },
+   {
+    "id": "7661",
+    "title": "Fix ISSN output truncation when the issue code is nonzero",
+    "by": "Jim Jones"
+   },
+   {
+    "id": "7662",
+    "title": "Use local buffer for packed numerics",
+    "by": ""
+   },
+   {
+    "id": "7663",
+    "title": "Report the peak total storage of Recursive Union nodes in EXPLAIN",
+    "by": "Tatsuya Kawata"
+   },
+   {
+    "id": "7664",
+    "title": "ecpg: Fix crash on a NULL value in EXECUTE with a parameter list",
+    "by": "Ishjaap Singh"
+   },
+   {
+    "id": "7665",
+    "title": "Fix SASLprep validation and Unicode 3.2 compatibility",
+    "by": "Robert I Nilsson"
+   },
+   {
+    "id": "7666",
+    "title": "Estimate hash join bucket size from the joint ndistinct of the hash keys",
+    "by": "kuang he"
+   },
+   {
+    "id": "7667",
+    "title": "Fix FATAL error when using recovery_target = 'immediate' on cleanly shut down clusters",
+    "by": "Srinath Reddy"
+   },
+   {
+    "id": "7668",
+    "title": "Fix exclusion of the init fork in table_block_relation_size()",
+    "by": "Chao Li"
+   },
+   {
+    "id": "7669",
+    "title": "pg_restore fails on extracted tar archives with large objects",
+    "by": "Nathan Bossart"
+   },
+   {
+    "id": "7670",
+    "title": "pg_dump: remove restore.sql from tar format",
+    "by": "Nathan Bossart"
+   },
+   {
+    "id": "7671",
+    "title": "Reject duplicate SQL/JSON PASSING argument names",
+    "by": "DeWei Dai"
+   },
+   {
+    "id": "7672",
+    "title": "PGC_S_ARGV vs pg_file_settings and pg_settings",
+    "by": "Jehan-Guillaume de Rorthais"
+   },
+   {
+    "id": "7673",
+    "title": "Mark age(timestamptz, timestamptz) as STABLE",
+    "by": "Gaurav Singh"
+   },
+   {
+    "id": "7674",
+    "title": "Fix stale composite type OIDs in cached PL/pgSQL expressions (duplicate entry, withdrawn; title truncated)",
+    "by": "yuan song"
+   },
+   {
+    "id": "7675",
+    "title": "Fix stale composite type OIDs in cached PL/pgSQL expressions.",
+    "by": "yuan song"
+   },
+   {
+    "id": "7676",
+    "title": "pg_input_is_valid() reuses the first type name inside a PL/pgSQL loop",
+    "by": "Xnerv Wang"
+   },
+   {
+    "id": "7677",
+    "title": "Fix incorrect entries in the direct conversion tables for single-byte Cyrillic encodings (cyrillic_and_mic), Bug #19831 (title truncated)",
+    "by": "Koussay Mehdouani"
+   },
+   {
+    "id": "7678",
+    "title": "more cleanup for s_lock.h",
+    "by": "Nathan Bossart"
+   },
+   {
+    "id": "7679",
+    "title": "Avoid deforming unused trailing columns in COPY TO",
+    "by": "Tomás Senart"
+   },
+   {
+    "id": "7680",
+    "title": "ecpg: Fix placeholder handling and quoting in EXECUTE name(...)",
+    "by": "Ishjaap Singh"
+   },
+   {
+    "id": "7681",
+    "title": "Fix containment and B-tree ordering for cubes of different dimensions",
+    "by": "Rui Zhao"
+   },
+   {
+    "id": "7682",
+    "title": "Fix standby logical slot creation during dynamic logical decoding activation",
+    "by": "Zhijie Hou"
+   },
+   {
+    "id": "7683",
+    "title": "Initial table sync copies the whole table when it is no longer published",
+    "by": "shveta malik"
+   },
+   {
+    "id": "7684",
+    "title": "Optimize IS NOT DISTINCT FROM to equality when possible",
+    "by": "Zizhuan Liu"
+   },
+   {
+    "id": "7685",
+    "title": "Fix LogStandbySnapshot() race during logical decoding activation",
+    "by": "Zhijie Hou"
+   },
+   {
+    "id": "7686",
+    "title": "Parallelizing the archiver",
+    "by": "Stepan Neretin"
+   }
+  ],
+  "closed": [
+   {
+    "id": "5124",
+    "title": "Fix rare checksum failure in EXEC_BACKEND LocalProcessControlFile()",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "5129",
+    "title": "Asynchronous MergeAppend Execution",
+    "status": "Committed"
+   },
+   {
+    "id": "5303",
+    "title": "Fix for consume_xids advancing XIDs incorrectly",
+    "status": "Committed"
+   },
+   {
+    "id": "6040",
+    "title": "Fix read/write races with pg_control file in case when postgres was compiled with DEXEC_BACKEND option",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "6679",
+    "title": "Take a long time to reach consistent after pg_rewind",
+    "status": "Committed"
+   },
+   {
+    "id": "7105",
+    "title": "Add tests for concurrent DML retry paths in logical replication apply",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "7284",
+    "title": "{heap,minimal}_expand_tuple() are unused",
+    "status": "Committed"
+   },
+   {
+    "id": "7304",
+    "title": "Discard aborted updaters when expanding a multixact",
+    "status": "Committed"
+   },
+   {
+    "id": "7409",
+    "title": "BUG #19594: to_char/jsonpath format cache serves a format tree parsed in the wrong strict-mode",
+    "status": "Committed"
+   },
+   {
+    "id": "7420",
+    "title": "psql: avoid over-reading unterminated prompt escapes",
+    "status": "Committed"
+   },
+   {
+    "id": "7482",
+    "title": "DOCS - CREATE PUBLICATION wording re 'ONLY' for partitioned tables.",
+    "status": "Committed"
+   },
+   {
+    "id": "7489",
+    "title": "GIN jsonb_ops misses root strings in strict jsonpath queries",
+    "status": "Committed"
+   },
+   {
+    "id": "7511",
+    "title": "A bug in recovery prefetcher, triggering asserts / FATAL: checkpoint request failed",
+    "status": "Committed"
+   },
+   {
+    "id": "7513",
+    "title": "Let's drop support for named POSIX semaphores",
+    "status": "Committed"
+   },
+   {
+    "id": "7548",
+    "title": "Fall back to serializing when parallel apply runs out of DSM segments",
+    "status": "Committed"
+   },
+   {
+    "id": "7562",
+    "title": "PL/pgSQL: apply the too_many_rows extra check to EXECUTE ... INTO",
+    "status": "Committed"
+   },
+   {
+    "id": "7574",
+    "title": "psql: Don't offer USING INDEX after REPACK (CONCURRENTLY) or (ANALYZE)",
+    "status": "Withdrawn"
+   },
+   {
+    "id": "7579",
+    "title": "Fix ReadStream handling when heap rescan strategy changes",
+    "status": "Committed"
+   },
+   {
+    "id": "7580",
+    "title": "doc: Fix description of relative extension \"directory\" setting",
+    "status": "Committed"
+   },
+   {
+    "id": "7597",
+    "title": "MERGE loses UPDATE transition rows when moving rows between partitions",
+    "status": "Committed"
+   },
+   {
+    "id": "7625",
+    "title": "Autovacuum freeze scores wrap around for just-vacuumed tables",
+    "status": "Committed"
+   },
+   {
+    "id": "7626",
+    "title": "Assertion failure in update_local_synced_slot(), slotsync.c:364",
+    "status": "Committed"
+   },
+   {
+    "id": "7635",
+    "title": "Wrong varnullingrels for MERGE into a trigger-updatable view",
+    "status": "Committed"
+   },
+   {
+    "id": "7643",
+    "title": "Normalize numeric/bigint scientific notation after rounding",
+    "status": "Committed"
+   },
+   {
+    "id": "7646",
+    "title": "Check interrupts while draining received WAL",
+    "status": "Committed"
+   },
+   {
+    "id": "7674",
+    "title": "Fix stale composite type OIDs in cached PL/pgSQL expressions (duplicate entry)",
+    "status": "Withdrawn"
+   }
+  ],
+  "rfc": [
+   "6781",
+   "6837",
+   "7206",
+   "7293",
+   "7348",
+   "7352",
+   "7392",
+   "7432",
+   "7471",
+   "7548",
+   "7580",
+   "7581",
+   "7590",
+   "7661",
+   "7669",
+   "7671"
+  ],
+  "fate_of_prior": "7641 (hash join build grouping, Tatsuya Kawata): still Needs review in PG20-4, no History events and no list replies in window."
  }
 ]

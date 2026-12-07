@@ -10,6 +10,7 @@
 
 _Newest first._
 
+- [2026-11-30 — week of Nov 30–Dec 6](digests/2026-11-30.md)
 - [2026-11-23 — week of Nov 23–29](digests/2026-11-23.md)
 - [2026-11-16 — week of Nov 16–22](digests/2026-11-16.md)
 - [2026-11-09 — week of Nov 9–15](digests/2026-11-09.md)

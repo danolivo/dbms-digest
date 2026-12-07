@@ -169,7 +169,7 @@
     </outline>
     <outline text="Added 2026-11-02">
       <outline type="rss" text="Database Architects - TUM/CWI (Neumann, Leis, Boncz, Birler) [confirmed]" xmlUrl="https://databasearchitects.blogspot.com/feeds/posts/default" htmlUrl="https://databasearchitects.blogspot.com/"/>
-      <outline type="rss" text="Robert Haas (own blog) [confirmed]" xmlUrl="https://rhaas.blogspot.com/feeds/posts/default" htmlUrl="https://rhaas.blogspot.com/"/>
+      <outline type="rss" text="Robert Haas (own blog; moved from rhaas.blogspot.com 2026-12) [confirmed, 20 items]" xmlUrl="https://rhaas.dev/rss.xml" htmlUrl="https://rhaas.dev/"/>
       <outline type="rss" text="Peter Eisentraut [confirmed - /atom.xml 404s, /feed.xml works]" xmlUrl="http://peter.eisentraut.org/feed.xml" htmlUrl="http://peter.eisentraut.org/"/>
       <outline type="rss" text="PostGIS news [confirmed]" xmlUrl="https://postgis.net/news/feed.xml" htmlUrl="https://postgis.net/news/"/>
       <outline type="rss" text="kmoppel.github.io (Kaarel Moppel) [confirmed]" xmlUrl="https://kmoppel.github.io/feed.xml" htmlUrl="https://kmoppel.github.io/"/>
@@ -200,6 +200,14 @@
     <outline text="Japanese [ja] (added 2026-10-12)">
       <!-- Zenn has no per-topic RSS worth using; read the JSON topic API in a browser tab:
            https://zenn.dev/api/articles?topicname=postgresql&amp;order=latest&amp;count=48 (dated, windowable). -->
+    </outline>
+    <outline text="Feeds added 2026-12-07 (week of 2026-11-30)">
+      <outline type="rss" text="Jan Kristof Nidzwetzki [CORS-open, confirmed]" xmlUrl="https://jnidzwetzki.github.io/feed.xml" htmlUrl="https://jnidzwetzki.github.io/"/>
+      <outline type="rss" text="Sajish Krishnan - HA failover experiments [CORS-open, confirmed]" xmlUrl="https://sajish85.github.io/feed.xml" htmlUrl="https://sajish85.github.io/"/>
+      <outline type="rss" text="Richard Yen [CORS-open, confirmed]" xmlUrl="https://richyen.com/feed.xml" htmlUrl="https://richyen.com/"/>
+      <outline type="rss" text="Percona Community blog [CORS-open, confirmed]" xmlUrl="https://percona.community/index.xml" htmlUrl="https://percona.community/blog/"/>
+      <outline type="rss" text="Ruohang Feng EN mirror [CORS-open, confirmed]" xmlUrl="https://blog.vonng.com/en/index.xml" htmlUrl="https://blog.vonng.com/en/"/>
+      <outline type="rss" text="Loxodata [fr]" xmlUrl="https://www.loxodata.com/post/index.xml" htmlUrl="https://www.loxodata.com/post/"/>
     </outline>
   </body>
 </opml>
