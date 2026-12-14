@@ -209,5 +209,17 @@
       <outline type="rss" text="Ruohang Feng EN mirror [CORS-open, confirmed]" xmlUrl="https://blog.vonng.com/en/index.xml" htmlUrl="https://blog.vonng.com/en/"/>
       <outline type="rss" text="Loxodata [fr]" xmlUrl="https://www.loxodata.com/post/index.xml" htmlUrl="https://www.loxodata.com/post/"/>
     </outline>
+    <outline text="Added 2026-12-14 (week of 2026-12-07)">
+      <outline type="rss" text="Debezium blog [confirmed, Atom, CORS-open]" xmlUrl="https://debezium.io/blog.atom" htmlUrl="https://debezium.io/blog/"/>
+      <outline type="rss" text="WarpStream blog [confirmed, browser on-site]" xmlUrl="https://www.warpstream.com/blog/rss.xml" htmlUrl="https://www.warpstream.com/blog"/>
+      <outline type="rss" text="scattered-thoughts.net (Jamie Brandon) [confirmed, Atom]" xmlUrl="https://www.scattered-thoughts.net/atom.xml" htmlUrl="https://www.scattered-thoughts.net/"/>
+      <outline type="rss" text="antithesis.com blog [confirmed]" xmlUrl="https://antithesis.com/blog/rss.xml" htmlUrl="https://antithesis.com/blog/"/>
+      <!-- Moved/fixed this run: mongodb.com/blog/rss redirects to /company/blog/rss (works); Elastic is now /search-labs/rss/feed.xml.
+           No feed found (read the page instead): explainmeasured.com, pashagolub.github.io (/index.xml 404), paradedb.com/blog (/blog/rss.xml 404),
+           theconsensus.dev/feed.xml serves HTML (read the /p/YYYY/MM/DD/ links on the homepage).
+           Returned 0 items (check, don't drop yet): tigerdata.com/blog/rss.xml, snowflake.com/en/blog/engineering/feed/, data-bene.io/en/index.xml,
+           risingwave.com/blog/feed/, questdb.com/blog/rss.xml, s2.dev/blog/rss.xml, surrealdb.com/blog/rss.xml, lakehousebox.com/rss.xml, hexacluster.ai/feed.
+           404: pgedge.com/blog/rss.xml, pgbackrest.org/news.xml, manishrjain.com/index.xml, cdelmonte.dev/rss.xml, singlestore.com/blog/rss.xml. pganalyze.com/feed.xml fails. -->
+    </outline>
   </body>
 </opml>

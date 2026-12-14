@@ -97,11 +97,6 @@ Access tier tells you whether it can be scanned without an account:
 
 _Real source finds only — access technique lives in references/fetching.md instead. Cap: 15
 most-recent entries; older ones roll off (git history has the rest)._
-- (2026-09-14) **Access notes worth keeping:** `api.stackexchange.com` is CORS-blocked from a `lobste.rs`
-  origin despite being CORS-open generally — navigate a tab directly to the API URL and parse
-  `document.body.innerText`. `t.me/s/<channel>` is CORS-blocked from any other origin and must be loaded
-  as a page. `lobste.rs/t/databases.json` returns the tag feed as JSON with `score`, `comment_count` and
-  `created_at` — cleaner than scraping `a.u-url`.
 - (2026-09-14) **Telegram searches keep returning aggregators, not sources.** `t.me/sqlhub` (36k subs) is a
   cross-promotion channel whose bio is a list of other channels; its top post that week was a game ad.
   Rejected on the anti-marketing filter — do not add.
@@ -124,6 +119,7 @@ most-recent entries; older ones roll off (git history has the rest)._
 - (2026-11-16) Window Nov 16–22, PG19 GA week. Biggest DB threads were HN (PG19 release notes 398 pts; Zerodha SQLite blob store 286/72; Valkey skiplist→B+ tree 204/74 with antirez in-thread) and r/SQLServer's index-rebuild thread — r/SQLServer added at P3 (see Forums). r/databasedevelopment: 3 posts, max 6 comments — watch continues to December. DBA SE `dolphindb` seeding recurred (351013, 352014, 352015). Reddit account `Discordbothost` left short templated answers in 6+ threads across four subs (looks automated — weigh its replies at zero). Re-checked, not added: r/sqlite, r/redis, r/valkey, r/dbadmin. WikiCFP refused connections this run.
 - (2026-11-30) Window Nov 23–29, Thanksgiving week and thin: no HN DB thread passed 66 comments (PG 18→19 upgrade guide 133/66, folded into its article item; Minipg 301/47, a repeat of last week's story). Reddit carried the pulse: MongoDB→Postgres crosspost (r/PostgreSQL 57 + r/Database 38 comments), PDFs-in-bytea (46), r/mysql's 1 TB utf8mb4 conversion (19) and r/SQLServer's 347 ms tuning thread (25, Brent Ozar in-thread) — both subs keep earning slots. r/databasedevelopment had 1 post (Nov 23–29); December retirement decision due next run. Automated-looking repliers `Discordbothost` and `MongooseWonderful198` recur across r/PostgreSQL, r/SQL, r/mysql — weigh at zero. DBA SE `polardb`/`dolphindb` seeding continued (352023, 352037, 352041). TiDB's Discourse (`ask.pingcap.com`) probe didn't load — retry. No new communities found.
 - (2026-12-07) Window Nov 30–Dec 6, thin: no HN DB thread above 45 comments (dates/times in SQL 44/45; Circleback pgvector→Rust 71/34, folded into its article item); Lobsters' SQLite "last human release" thread (48/16) also folded. Pulse led by r/Database's schema-regret thread (115 comments). DBA SE: 9 questions. No new communities found; TiDB Discourse (`ask.pingcap.com/latest.json`) hung for the second run in a row — treat as unreachable for now. Templated repliers (`Discordbothost`, `sereikis`) given zero weight.
+- (2026-12-14) Window Dec 7–13, thin: no HN DB thread above 31 comments (ClickHouse witness-replica sync replication 116/31, folded into its article item; Snowflake PG19 JIT default 52/17 published as a pulse item since the post itself was a rehash). Pulse led by r/dataengineering's DuckDB-over-Iceberg migration thread (87 comments) and r/SQL's raw-SQL-vs-ORM thread (120); r/SQL's two largest threads (SQL in CAPS 149, UPDATE-without-WHERE 81) dropped as thin. **r/databasedevelopment: zero posts in the window** — retirement candidate if December stays at ≤3/week. Lobsters /t/databases: 4 in-window stories, max 3 comments. DBA SE: 9 questions; the `polardb` tag recurred (352082, rep-77 asker) with substantive answers. No new community sources found.
 
 ## Retired (removed from weekly scan)
 
