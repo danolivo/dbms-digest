@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DBMS Weekly — 2026-12-21 (week of Dec 21–27) · DBMS Digest</title>
+  <meta name="description" content="PostgreSQL &amp; DBMS internals digest for the week of Dec 21–Dec 27, 2026: news, mailing lists, community pulse, commercial engines, international sources, research, and conferences.">
+  <meta name="keywords" content="PostgreSQL, Postgres, database internals, DBMS, SQL, query optimizer, replication, MVCC, storage engine, database research, weekly digest, RSS">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0d1b2e">
+  <link rel="canonical" href="https://danolivo.github.io/dbms-digest/digests/2026-12-21.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="DBMS Digest" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DBMS Digest">
+  <meta property="og:title" content="DBMS Weekly — 2026-12-21 (week of Dec 21–27)">
+  <meta property="og:description" content="PostgreSQL &amp; DBMS internals digest for the week of Dec 21–Dec 27, 2026: news, mailing lists, community pulse, commercial engines, international sources, research, and conferences.">
+  <meta property="og:url" content="https://danolivo.github.io/dbms-digest/digests/2026-12-21.html">
+  <meta property="og:image" content="https://danolivo.github.io/dbms-digest/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DBMS Weekly — 2026-12-21 (week of Dec 21–27)">
+  <meta name="twitter:description" content="PostgreSQL &amp; DBMS internals digest for the week of Dec 21–Dec 27, 2026: news, mailing lists, community pulse, commercial engines, international sources, research, and conferences.">
+  <meta name="twitter:image" content="https://danolivo.github.io/dbms-digest/banner.jpg">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J18B7F5NZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J18B7F5NZ');
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DBMS Weekly — 2026-12-21 (week of Dec 21–27)", "description": "PostgreSQL & DBMS internals digest for the week of Dec 21–Dec 27, 2026: news, mailing lists, community pulse, commercial engines, international sources, research, and conferences.", "inLanguage": "en", "url": "https://danolivo.github.io/dbms-digest/digests/2026-12-21.html", "mainEntityOfPage": "https://danolivo.github.io/dbms-digest/digests/2026-12-21.html", "datePublished": "2026-12-21T12:00:00+00:00", "dateModified": "2026-12-21T12:00:00+00:00", "author": {"@type": "Organization", "name": "DBMS Digest", "logo": {"@type": "ImageObject", "url": "https://danolivo.github.io/dbms-digest/icon-512.png"}}, "publisher": {"@type": "Organization", "name": "DBMS Digest", "logo": {"@type": "ImageObject", "url": "https://danolivo.github.io/dbms-digest/icon-512.png"}}, "image": "https://danolivo.github.io/dbms-digest/banner.jpg"}</script>
+  <style>
+    :root { --navy:#0d1b2e; --navy2:#13243a; --blue:#5a8bd4; --amber:#f5a623; --ink:#e7eef7; --mut:#8aa0bd; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--navy); color:var(--ink);
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    a { color:var(--blue); }
+    .wrap { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+    .wrap.wide { max-width:1060px; }
+    .banner img { width:100%; height:auto; border-radius:12px; display:block; }
+    .site-title { font-size:1.6rem; margin:26px 0 8px; color:var(--ink); }
+    .intro { color:var(--mut); margin:0 0 6px; font-size:1.02rem; line-height:1.6; }
+    .sublabel { font-size:1.05rem; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); margin:28px 0 4px; }
+    p.lead { color:var(--ink); margin:0 0 20px; }
+    .sub { display:inline-flex; align-items:center; gap:8px; background:var(--amber); color:var(--navy);
+      font-weight:700; text-decoration:none; padding:11px 18px; border-radius:999px; }
+    .sub:active { opacity:.85; }
+    .feedurl { display:block; margin:14px 0 0; color:var(--mut); font-size:.85rem; word-break:break-all; }
+    .feedurl code { color:var(--blue); }
+    .index-h { font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mut);
+      border-top:1px solid var(--navy2); padding-top:24px; margin-top:36px; }
+    ul.index { list-style:none; padding:0; margin:0; }
+    ul.index li { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; border-bottom:1px solid var(--navy2); padding:13px 4px; }
+    ul.index li a.entry { display:flex; gap:12px; align-items:baseline; text-decoration:none; color:var(--ink); }
+    ul.index li a.entry:hover { color:var(--amber); }
+    .date { color:var(--blue); font-variant-numeric:tabular-nums; font-weight:600; }
+    .week { color:var(--mut); }
+    .alt { color:var(--mut); font-size:.9rem; }
+    .alt a { color:var(--blue); text-decoration:none; }
+    .alt a:hover { color:var(--amber); }
+    .backlink { display:inline-block; margin:18px 0 8px; color:var(--blue); text-decoration:none; font-size:.9rem; }
+    .backlink:hover { color:var(--amber); }
+    footer { margin-top:40px; color:var(--mut); font-size:.85rem; border-top:1px solid var(--navy2); padding-top:18px; }
+    footer a { color:var(--blue); }
+    .layout { display:block; }
+    nav.toc { display:none; }
+    @media (min-width:980px) {
+      .layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:44px; align-items:start; }
+      nav.toc { display:block; position:sticky; top:24px; font-size:.85rem; }
+    }
+    nav.toc .toc-title { text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; color:var(--mut); margin:0 0 10px; }
+    nav.toc ul { list-style:none; padding:0; margin:0; }
+    nav.toc li { margin:2px 0; border:0; }
+    nav.toc a { display:block; padding:4px 10px; color:var(--mut); text-decoration:none;
+      border-left:2px solid var(--navy2); line-height:1.35; }
+    nav.toc a:hover { color:var(--amber); border-left-color:var(--amber); }
+    .prose h1 { font-size:1.5rem; line-height:1.25; margin:8px 0 18px; color:var(--ink); }
+    .prose h2 { font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--amber);
+      border-top:1px solid var(--navy2); padding-top:22px; margin:34px 0 12px; scroll-margin-top:20px; }
+    .prose p { margin:.5em 0 1em; }
+    .prose ul { padding-left:1.2em; margin:.4em 0 1.2em; }
+    .prose li { margin:.5em 0; }
+    .prose li::marker { color:var(--mut); }
+    .prose a { text-decoration:none; border-bottom:1px solid transparent; }
+    .prose a:hover { color:var(--amber); border-bottom-color:var(--amber); }
+    .prose strong { color:var(--ink); }
+    .prose em { color:var(--mut); }
+    .prose code { background:var(--navy2); color:#cfe0f5; padding:1px 5px; border-radius:4px; font-size:.92em; }
+    .prose hr { border:0; border-top:1px solid var(--navy2); margin:28px 0; }
+    .prose blockquote { margin:1em 0; padding:.4em 1em; border-left:3px solid var(--amber); color:var(--mut); }
+</style>
+</head>
+<body>
+  <div class="wrap wide">
+    <a class="backlink" href="../index.html">← All digests</a>
+    <div class="layout">
+    <nav class="toc"><p class="toc-title">Sections</p>
+      <ul>
+        <li><a href="#postgresql">PostgreSQL</a></li>
+        <li><a href="#postgresql-mailing-lists">PostgreSQL mailing lists</a></li>
+        <li><a href="#commitfest-open-pg20-4-63">CommitFest (open: PG20-4, #63)</a></li>
+        <li><a href="#community-pulse">Community pulse</a></li>
+        <li><a href="#wider-dbms-distributed-data">Wider DBMS &amp;amp; distributed data</a></li>
+        <li><a href="#commercial-engines-sql-server-oracle-mysql">Commercial engines (SQL Server, Oracle, MySQL, …)</a></li>
+        <li><a href="#migration-experience">Migration experience</a></li>
+        <li><a href="#research-cutting-edge">Research &amp;amp; cutting edge</a></li>
+        <li><a href="#international-non-english-sources">International (non-English sources)</a></li>
+        <li><a href="#upcoming-events">Upcoming events</a></li>
+        <li><a href="#new-sources-added-this-week">New sources added this week</a></li>
+      </ul>
+    </nav>
+      <article class="prose">
+<h1 id="dbms-weekly-2026-12-21-week-of-dec-2127">DBMS Weekly — 2026-12-21 (week of Dec 21–27)</h1>
+<p><em>A quiet Christmas week, but not an empty one: since PG18 a simple Query inside a pipeline could lose INSERTs the client had seen acknowledged, and Tom Lane traced COPY FROM's missing encoding check back to PG14. PostGIS patch releases fixed geography index scans that missed rows at the antimeridian and the poles. CIDR 2027's program is out, with a paper making the case against MVCC in cloud engines.</em></p>
+<h2 id="postgresql">PostgreSQL</h2>
+<ul>
+<li><strong><a href="https://efraingaray.com/en/blog/pgvector-1-0-medido/">pgvector 1.0 measured: the upgrade barely speeds up searches, it fixes filters and makes one query 78 times slower</a></strong> — Byte-identical HNSW copies, 36 interleaved block pairs: unfiltered only 3% faster, 1%-filter recall fixed by default iterative scans, but a distance-filter query went 1.46 → 105.86 ms. <em>(Efrain Garay · efraingaray.com)</em></li>
+<li><strong><a href="https://tapoueh.org/blog/2026/12/maintaining-pgloader-pgcopydb-and-pg_auto_failover-without-an-employer/">Maintaining pgloader, pgcopydb and pg_auto_failover without an employer</a></strong> — The maintainer shows outside issues getting a maintainer reply within a week fell from 69–95% while funded to 10–13%, and lays out the new funding model, starting with pgloader Oracle support. <em>(Dimitri Fontaine · tapoueh.org)</em></li>
+<li><strong><a href="https://clickhouse.com/blog/lessons-from-strict-overcommit-on-postgres">Lessons from strict overcommit on Postgres</a></strong> — Under vm.overcommit_memory=2, preloading pg_tokenizer pushed committed memory from 1.9 GiB to the 6.5 GiB limit, so new backends failed to fork. <em>(ClickHouse · clickhouse.com)</em> <code>[vendor blog — substantive]</code></li>
+<li><strong><a href="https://awide.tech/blog/logindex-outdate-online-promote-fixes">Inside LogIndex, part IV: the OUTDATE race and the online-promote shutdown window</a></strong> — Skipping mini-transactions for single-page WAL records removed a lock that had hidden a replica OUTDATE-flag race; a second fix closes a fast-shutdown hang right after online promote. <em>(Semyon Binev · Awide Labs)</em></li>
+<li><strong><a href="https://dev.to/franckpachot/what-is-a-vcpu-on-aws-measuring-it-with-postgresql-on-graviton-amd-and-intel-4eoj">What is a vCPU on AWS? Measuring it with PostgreSQL on Graviton, AMD and Intel</a></strong> — Eight vCPUs meant eight cores on Graviton3 and AMD but four hyperthreaded cores on Intel; a CPU-bound query scaled ~8× versus 4.89× (<a href="https://dev.to/franckpachot/what-is-a-vcore-on-azure-eight-can-mean-four-or-eight-physical-cores-62g">Azure follow-up</a>). <em>(Franck Pachot · dev.to)</em></li>
+<li><strong><a href="https://www.gabrielebartolini.it/articles/2026/12/cnpg-recipe-29-controlling-the-lifetime-of-postgresql-client-certificates-in-cloudnativepg-1.31/">CNPG Recipe 29: controlling the lifetime of client certificates in CloudNativePG 1.31</a></strong> — CloudNativePG 1.31 lets each role override the operator-wide 90-day client certificate lifetime; the operator's founder sets a five-minute expiry to see how apps handle rotation. <em>(Gabriele Bartolini · gabrielebartolini.it)</em></li>
+<li><strong><a href="https://postgis.net/2026/12/PostGIS-Patch-Releases/">PostGIS patch releases (3.2–3.7)</a></strong> — 3.7.1 fixes geography operators and GiST/SP-GiST/BRIN scans that missed matches at ±180° and the poles; affected geography indexes need REINDEX. Non-superuser upgrades on managed Postgres no longer fail on catalog fixups, and 3.2.11 ends the 3.2 series. <em>(Regina Obe · postgis.net)</em> <code>[release]</code></li>
+<li><strong><a href="https://github.com/pgbackrest/pgbackrest/releases/tag/release%2F2.60.2">pgBackRest 2.60.2</a></strong> — Bug-fix release: async archive-push keeps pushing to healthy repositories after one repository errors, and restore works when target-timeline is the backup's own timeline. Expire no longer deletes history manifests of unexpired backups; a check timeout after a concurrent WAL switch on 17+ is fixed. <em>(pgBackRest · GitHub)</em> <code>[release]</code></li>
+<li><strong><a href="https://www.pgpool.net/docs/4.8/en/html/release-4-8-0.html">Pgpool-II 4.8.0</a></strong> — Imports the PostgreSQL 19 parser, tracks recent table writes across sessions to steer load balancing, and can take replication delay from an external command. Certificates reload without restart, extended-query Sync goes only to participating backends, and protocol v2 support is removed. <em>(Pgpool Global Development Group · pgsql-announce)</em> <code>[release]</code></li>
+<li><strong><a href="https://github.com/kazu/pg_parallel_bulkload">pg_parallel_bulkload</a></strong> — A new pg_bulkload-compatible loader for PostgreSQL 18 whose parallel workers share input reading, tuple conversion, heap-page writing and B-tree builds. The author reports 9.56M rows with six indexes loading in 4.05 s on 16 CPUs versus 41.17 s on one, with no comparison against COPY. <em>(pg_parallel_bulkload · pgsql-announce)</em> <code>[release]</code> <code>[unverified: self-reported]</code></li>
+</ul>
+<h2 id="postgresql-mailing-lists">PostgreSQL mailing lists</h2>
+<ul>
+<li><strong>[bugs] <a href="https://www.postgresql.org/message-id/flat/19941-cb6bf76c6239186f%40postgresql.org">BUG #19941: Acknowledged INSERT lost after a simple Query inside an extended-protocol batch</a></strong> — Since PG18, a simple Query mid-pipeline before Sync left the implicit transaction open, silently losing acknowledged INSERTs; the fix restores v17 behaviour, which Dave Sharpe argues permits half-committed batches. <em>(Shihao Zhong; Michael Paquier · pgsql-bugs)</em> <code>[committed]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/348662.1798414460%40sss.pgh.pa.us">COPY FROM encoding verification is broken</a></strong> — Tom Lane traced a report that COPY FROM lets a SQL_ASCII client inject invalidly encoded text into a UTF8 database to f82de5c46bd, PG14's chunked-conversion commit, which silently dropped verification. <em>(Tom Lane · pgsql-hackers)</em> <code>[open]</code></li>
+<li><strong>[committers] <a href="https://www.postgresql.org/message-id/E1xguBy-00000000uU1-3nep%40gemulon.postgresql.org">Advance minRecoveryPoint before dropping a database in recovery</a></strong> — Following last week's SLRU fixes, redo of database drop, <a href="https://www.postgresql.org/message-id/E1xhiXP-00000001BB4-0lV6%40gemulon.postgresql.org">tablespace drop</a> and <a href="https://www.postgresql.org/message-id/E1xfUIi-00000000Qj5-1Qv7%40gemulon.postgresql.org">pg_commit_ts truncation</a> now flushes WAL first, so crashed standbys can't expose databases whose files are gone. <em>(Ayush Tiwari, Shihao Zhong, Ewan Young; Michael Paquier · pgsql-committers)</em> <code>[committed]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/flat/CAHWVJhFs0aK7UeiQZ3JhgnFF%3DgOXQoNj-ahz2hB1BUa5%2BFewtg%40mail.gmail.com">Silent data loss: pg_dump and pg_restore can both exit 0 with missing rows</a></strong> — On a full disk, pg_dump -Ft exits 0 with a truncated archive and pg_restore exits 0 after loading 411 of 500 rows, because the tar writer never flushes or closes its stdio handle. <em>(Rui Zhao; Raja Sai pranav · pgsql-hackers)</em> <code>[patch posted]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/flat/CABdArM65EK%2Bt--ULcuP042g0-Q%2B8ONQ6ptfyRi0nyVi-cMwiPg%40mail.gmail.com">Logical replication can silently write to the wrong table after renames on the subscriber</a></strong> — The relation-map fix gained a second patch after schema renames on the subscriber also proved to misroute rows silently; vignesh C then posted a TAP test for a third race during entry rebuild. <em>(Hüseyin Demir; Nisha Moond, vignesh C · pgsql-hackers)</em> <code>[patch posted]</code></li>
+<li><strong>[bugs] <a href="https://www.postgresql.org/message-id/flat/20089-103a9a7628280420%40postgresql.org">BUG #20089: ALTER TABLE … SET TABLESPACE pg_default on a partitioned table deletes its pg_shdepend entries</a></strong> — The move also deletes owner and ACL pg_shdepend rows, so DROP ROLE succeeds and leaves the table owned by a nonexistent role; affects 15–19. <em>(Yuelin Wang; Ishjaap Singh · pgsql-bugs)</em> <code>[patch posted]</code></li>
+<li><strong>[bugs] <a href="https://www.postgresql.org/message-id/flat/20087-88e11d476f91f237%40postgresql.org">BUG #20087: SELECT FOR UPDATE SKIP LOCKED with a correlated subquery reading an InitPlan crashes the server</a></strong> — An ordinary user can segfault released 16.16, 17.12 and 18.7 this way; Rahul Yadav ties it to BUG #19779 and is preparing a fix. <em>(Fernando Pastor; Rahul Yadav · pgsql-bugs)</em> <code>[open]</code></li>
+<li><strong>[committers] <a href="https://www.postgresql.org/message-id/E1xgS1B-00000000lmW-2VH0%40gemulon.postgresql.org">Make ntile() always cache the value of its arg</a></strong> — When ntile()'s argument was NULL on a partition's first row, run-condition pushdown could stop the WindowAgg early and drop rows; ntile now caches its first argument, NULL included, in all branches. <em>(David Rowley · pgsql-committers)</em> <code>[committed]</code></li>
+<li><strong>[committers] <a href="https://www.postgresql.org/message-id/E1xgFtf-00000000hc5-0Cgz%40gemulon.postgresql.org">Fix replication workers running as old subscription owner</a></strong> — Two logical-replication races fixed back to 15: a worker starting during an owner change kept the old owner's privileges, and <a href="https://www.postgresql.org/message-id/E1xfvHu-00000000a9r-0bua%40gemulon.postgresql.org">DROP SUBSCRIPTION could stop another subscription's worker</a> after slot reuse. <em>(Zhijie Hou; Amit Kapila · pgsql-committers)</em> <code>[committed]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/flat/CANE55rACxdnTyUd7tiC6BAie1AGyiLMxUB%2BGZ2UvZDf89%3DeTfA%40mail.gmail.com">Could kernel short copy tear pg_control write?</a></strong> — Sergei Patiakin reproduced torn 512-byte sectors (19 of 276 device writes) in a synthetic demo mimicking update_controlfile() under heavy page-out, challenging the write-atomicity assumption Matthias van de Meent had defended. <em>(Sergei Patiakin; Matthias van de Meent · pgsql-hackers)</em> <code>[open]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/flat/21256f2c-1d3d-4792-8c25-b31be8d7f055%40garret.ru">Limit per-backend caches and share catalog data and generic plans</a></strong> — Konstantin Knizhnik proposes size caps on per-backend catalog, relation and plan caches plus a shared refill cache; Andres Freund rejects size-based limits as costlier than cache misses and wants time-based eviction. <em>(Konstantin Knizhnik; Andres Freund · pgsql-hackers)</em> <code>[patch posted]</code></li>
+<li><strong>[hackers] <a href="https://www.postgresql.org/message-id/ayjffH9W6Xy3r%2BZK%40bdtpg">Thoughts on AI-generated patches</a></strong> — The three-week thread turned to process: Bertrand Drouvot's pre-submission channel watched by AI reviewers drew pushback over newcomers without frontier models, and Michael Paquier preferred one public autoreview site. <em>(Bertrand Drouvot; Michael Paquier · pgsql-hackers)</em> <code>[open]</code></li>
+</ul>
+<h2 id="commitfest-open-pg20-4-63">CommitFest (open: PG20-4, #63)</h2>
+<ul>
+<li><strong>Balance (Dec 21–27):</strong> 48 new · 13 closed (9 committed / 4 withdrawn) → net <strong>+35</strong>. <em>(vs +14 last week: +21; complete counts)</em> 10 entries were promoted to Ready for Committer and 11 moved in from older CFs (not counted as new); PG20-4 now holds 721 active of 828 (528 Needs review, 147 RfC).</li>
+<li><strong>New this week:</strong> <strong><a href="https://commitfest.postgresql.org/patch/7903/">Reuse Hybrid Hash Join hash tables across rescans</a></strong> <em>(Ayoub Kazar)</em> — multi-batch hash joins rebuild the hash table on every rescan; keeping spilled inner batches across rescans gives a reported 2.5–6× on LATERAL, correlated-SubPlan and recursive-CTE loops (N=50 LATERAL 912 → 284 ms), though a tester found a case that exceeds temp_file_limit where master doesn't. Also <em>Silent data loss: pg_dump and pg_restore can both exit 0 with missing rows</em> (#7913), <em>Lost FOR KEY SHARE lock</em> (#7924), <em>Parallel query failures with runtime initial partition pruning</em> (#7934), <em>DROP DATABASE waits forever for ProcSignalBarrier while VACUUM waits on pg_database</em> (#7923), <em>SQL function to distinguish point-in-time recovery from an ordinary replica</em> (#7916). Last week's highlight #7865 (batched walsender flushes) is still Needs review.</li>
+<li><strong>Closed:</strong> committed <em>DROP SUBSCRIPTION deadlock with ALTER SUBSCRIPTION OWNER TO</em> (#7807), <em>DROP SUBSCRIPTION can terminate an unrelated subscription's worker</em> (#7891), <em>Checkpoints stuck after a failed bulk write</em> (#7639), <em>Crash in xslt_process() on out-of-memory</em> (#7896), <em>psql single-step mode woes</em> (#7318), <em>btree_gist: Don't report overflow for &lt;-&gt; on same-sign infinite intervals</em> (#7724) and 3 more; withdrawn <em>Hash-based MCV matching for large IN-lists</em> (#6356), <em>Incorrect selectivity estimates for NOT on nullable boolean columns</em> (#7514), <em>Report COPY FROM command and type before opening the file</em> (#7719), <em>glist: _Generic wrapper for selective dlist/dclist usage</em> (#7250).</li>
+</ul>
+<h2 id="community-pulse">Community pulse</h2>
+<ul>
+<li><strong><a href="https://lobste.rs/s/fi3g6k/how_well_does_your_favorite_database">Should an optimizer spend cycles proving a WHERE clause can never be true?</a></strong> — Commenters split on whether <code>x &gt; 5 AND x &lt; 3</code>-style simplification is worth planning time, citing SQLite's "not a bug" reply; most settled on cheap pattern checks, leaving solver-grade proofs out of scope. <em>(Lobsters · 32 pts, 9 comments)</em></li>
+</ul>
+<h2 id="wider-dbms-distributed-data">Wider DBMS &amp; distributed data</h2>
+<ul>
+<li><strong><a href="https://jack-vanlightly.com/blog/2026/12/22/what-i-found-running-specular-on-slatedb">What I found running Specular on SlateDB</a></strong> — An eight-hour agentic model-checking run against SlateDB main yielded 67 reproducible bugs, 38 classified new, despite the project's TLA+, simulation and Jepsen testing. <em>(Jack Vanlightly · jack-vanlightly.com)</em> <code>[unverified: agent-reported counts, author-filtered]</code></li>
+<li><strong><a href="https://laurentrdc.xyz/posts/antithesis-at-home.html">We have Antithesis at home: testing a Raft implementation in Haskell</a></strong> — Deterministically simulating the Haskell runtime exposed a race that days of running never hit, and temporal-logic monitors caught unpersisted votes that allowed double-voting. <em>(Laurent René de Cotret · laurentrdc.xyz)</em></li>
+<li><strong><a href="https://muratbuffalo.blogspot.com/2026/12/reflex-verifying-real-world-distributed.html">REFLEX: verifying real-world distributed systems in Rust through refinement</a></strong> — A Verus ghost-log approach proves optimized Rust code refines its spec without restyling it, applied to raft-rs, OpenRaft and TiKV's transaction layer. <em>(Murat Demirbas · muratbuffalo.blogspot.com)</em></li>
+<li><strong><a href="https://blog.renatocron.com/tigerbeetle-compaction-on-a-beat/">TigerBeetle: compaction on a beat</a></strong> — TigerBeetle compacts its LSM in fixed slices after every batch, and fixing one oversized slice cut p99 batch latency from 63 to 23 ms. <em>(Renato Cron · blog.renatocron.com)</em> <code>[unverified: TigerBeetle's own benchmark]</code></li>
+<li><strong><a href="https://blog.leiysky.dev/untitled-parquet-joke/">Untitled Parquet joke</a></strong> — Format archaeology: reading parquet.thrift as a frozen 2012 Hadoop memory layout explains quirks every from-scratch Parquet reader or writer must still honour. <em>(leiysky · blog.leiysky.dev)</em></li>
+<li><strong><a href="https://github.com/qdrant/qdrant/releases/tag/v1.21.0">Qdrant v1.21.0</a></strong> — PiPNN is now the default index builder, building HNSW indexes several times faster. Adds per-shard rescoring that reads fewer original vectors, approximate sparse search over the largest query dimensions, and a strict mode that rejects reads lacking a tenant filter. <em>(Qdrant · GitHub)</em> <code>[release]</code></li>
+</ul>
+<h2 id="commercial-engines-sql-server-oracle-mysql">Commercial engines (SQL Server, Oracle, MySQL, …)</h2>
+<ul>
+<li><strong><a href="https://erikdarling.com/a-rational-discussion-about-fragmentation/">A rational discussion about fragmentation</a></strong> — In SQL Server measurements, random page order doubles cold-cache scan time and shrinks read-ahead from 500 KB to 56 KB, while page density, not logical fragmentation, drives memory waste. <em>(Erik Darling · erikdarling.com)</em></li>
+<li><strong><a href="https://mariadb.org/an-experiment-in-local-mariadb-branching-with-filesystem-copy-on-write-part-2-test-results-and-benchmarks/">An experiment in local MariaDB branching with filesystem copy-on-write, part 2</a></strong> — Online InnoDB branching via BACKUP STAGE plus Btrfs, XFS reflink or LVM thin snapshots, measured against cp and mariabackup on 1–47 GiB datasets. <em>(Roman Nozdrin · mariadb.org)</em></li>
+<li><strong><a href="https://www.percona.com/blog/popular-programming-languages-with-mysql-cpu-cost-and-shifting-rankings/">Popular programming languages with MySQL: CPU cost and shifting rankings</a></strong> — With the server as bottleneck all thirteen client languages insert equally fast, yet client CPU per row differs up to 18×; the harness is published. <em>(Bogdan Degtyariov · Percona)</em> <code>[vendor blog — substantive]</code></li>
+<li><strong><a href="https://www.percona.com/blog/hnsw-vector-search-at-500k-percona-server-9-7-vs-mariadb-pgvector-myvector-and-villagesql/">HNSW vector search at 500k: Percona Server 9.7 vs MariaDB, pgvector, MyVector and VillageSQL</a></strong> — Following Mark Callaghan's method and comparing at equal recall, MariaDB's 16-bit quantization and modified HNSW beat the rest on source builds. <em>(Catalin Besleaga · Percona)</em> <code>[unverified: vendor benchmarking its own preview]</code></li>
+<li><strong><a href="https://dev.to/franckpachot/what-has-changed-since-oracle-database-12c-release-2-multitenant-3223">What has changed since Oracle Database 12c Release 2 Multitenant?</a></strong> — A co-author of the book maps what still holds in CDB/PDB architecture, for example that 19c allows three user PDBs without the Multitenant option, not one. <em>(Franck Pachot · dev.to)</em></li>
+<li><strong><a href="https://mariadb.org/%f0%9f%8e%84mariadb-13-3-christmas-preview/">MariaDB 13.3 Christmas preview</a></strong> — Over thirty features, including a bulk vector-index build said to be 10–20× faster, 10× faster searches under heavy insert load, and TLS session resumption cutting connect time 5×. Also adds a configurable default authentication plugin. <em>(MariaDB Foundation · mariadb.org)</em> <code>[release]</code> <code>[unverified: project's own figures]</code></li>
+</ul>
+<h2 id="migration-experience">Migration experience</h2>
+<ul>
+<li><strong><a href="https://stormatics.tech/blogs/why-tiket-did-not-need-to-replace-postgres">3 billion dead tuples: why tiket.com did not need to replace Postgres</a></strong> — Re-reads tiket's Postgres→ScyllaDB migration talk: the "257×" compared ScyllaDB against an end-of-life PG12 instance doing 23 writes/s while losing to bloat. <em>(Umair Shahid · Stormatics)</em> <code>[vendor blog — substantive]</code></li>
+<li><strong><a href="https://clickhouse.com/blog/chmig-migrating-the-unmigrateable">chmig: migrating the unmigrateable</a></strong> — Heroku stopped handing out WAL-bucket access, closing the usual exit path, so a trigger-based open-source migrator replaces logical replication for leaving it. <em>(ClickHouse · clickhouse.com)</em> <code>[vendor blog — substantive]</code></li>
+<li><strong><a href="https://stormatics.tech/blogs/blue-green-upgrade-questions">PostgreSQL 14 to 18: what teams asked us</a></strong> — Blue-green upgrade field notes, tested 14→18: a plain table replicates correctly into a partitioned one with no special publication setting, with a primary-key caveat for UPDATE and DELETE. <em>(Semab Tariq · Stormatics)</em></li>
+</ul>
+<h2 id="research-cutting-edge">Research &amp; cutting edge</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2612.32258">Exploitation-aware statistics selection for cardinality estimation</a></strong> — Models how PostgreSQL's two-column MCV statistics are used as a matching problem; overlapping statistics make estimates depend on use order, and evaluating shared risk is NP-hard. <em>(Wang, Lou, Yue, Sun)</em> <em>[paper]</em></li>
+<li><strong><a href="https://arxiv.org/abs/2612.37907">JITHub: an adaptive, low-latency, portable query compilation framework</a></strong> — Uses runtime statistics to re-specialise compiled query code mid-execution; plugged into PostgreSQL and DuckDB, it reports 3.05× on JOB and 1.65× on DSB for PostgreSQL. <em>(Mu, Asoodeh, Barbalace, Carniel, Shaikhha)</em> <em>[paper]</em> <code>[unverified: self-reported]</code></li>
+<li><strong><a href="https://arxiv.org/abs/2612.35121">BranchMem: a shared page pool for efficient reads in branching databases</a></strong> — In openGauss on Neon-style storage, sibling branches reconstruct the same page version about 26 times; keying a shared pool by the creating write removes 93.8% of PageServer fetches. <em>(Khan, Alian, Liao, Qi, Chen)</em> <em>[paper]</em> <code>[unverified: self-reported]</code></li>
+<li><strong><a href="https://arxiv.org/abs/2612.37274">Efficient Datalog processing in recursive SQL</a></strong> — SNaQL compiles non-linear and mutually recursive Datalog into one SQL query despite engines' delta-only working table; its portable encodings run on PostgreSQL and Hyper. <em>(Shaikhha, Herlihy, Ngo)</em> <em>[paper]</em> <code>[unverified: self-reported]</code></li>
+<li><strong><a href="https://arxiv.org/abs/2612.40654">Scout: multi-agent bug finding for a production DBMS</a></strong> — A bug-hunting pipeline on Microsoft SQL Server rates a bug High or Critical only when production telemetry shows it; 372 confirmed defects, 94% latent rather than recent regressions. <em>(Leeka)</em> <em>[paper]</em> <code>[unverified: self-reported]</code></li>
+<li><strong><a href="https://arxiv.org/abs/2612.33121">Diophantus strikes back: undecidability of bag containment</a></strong> — Proves containment of conjunctive queries under bag (SQL multiset) semantics undecidable, even for acyclic Boolean queries, capping what multiset-aware rewrite checkers can ever prove. <em>(Konstantinidis, Li, Mogavero)</em> <em>[paper]</em></li>
+</ul>
+<h2 id="international-non-english-sources">International (non-English sources)</h2>
+<ul>
+<li><strong><a href="https://habr.com/ru/companies/tantor/articles/1124578/">MultiXact: how one row stalls thousands of connections, and what we did about it</a></strong> — Tantor batches MultiXact member liveness checks into one ProcArray pass with a bitmap and branchless search, lifting FK-insert throughput ~12× at 100 lockers on 7,000 connections. <em>(Alexey Kopytov · Habr / Tantor Labs)</em> [ru] <code>[vendor blog — substantive]</code> <em>(orig: MultiXact: как одна строка тормозит тысячи соединений и что мы с этим сделали)</em></li>
+<li><strong><a href="https://zenn.dev/yamaren/articles/mysql-backward-scan-page-merge">MySQL backward scans can skip records when they overlap a page merge</a></strong> — Traces InnoDB's latch release on leftward moves to a merge into the already-read page; reproduced on 8.4.7 and 26.10.0, returning 522 of 558 rows, with a fix expected in 27.1.0. <em>(ren-yamanashi · Zenn)</em> [ja] <em>(orig: MySQL の逆順のスキャンは、ページのマージと重なるとレコードを読み飛ばすことがある)</em></li>
+<li><strong><a href="https://qiita.com/iwashiMadai/items/e05d12c5f22ec8fc4634">INSERT slowdowns come from value ordering, not index count</a></strong> — On PostgreSQL 16 with 10M rows, eight sequential indexes cost 1.4× while four random-value indexes slowed the last million rows 32× and wrote 47.2 GB of WAL via full-page writes. <em>(iwashiMadai · Qiita)</em> [ja] <em>(orig: INSERTが遅くなる原因は、インデックスの本数より「値の並び」だった)</em></li>
+<li><strong><a href="https://www.modb.pro/db/2135370467112476672">GaussDB: INSERT … SELECT DISTINCT into a USTORE table blows up the Unique memory context</a></strong> — Root-causes a 4.35 GB leak to heap-to-uheap slot conversion that never frees per-row copies (~932 bytes/row), still present in openGauss master. <em>(DarkAthena · modb.pro)</em> [zh] <em>(orig: 【GaussDB】INSERT SELECT DISTINCT 写入 USTORE 表导致 Unique 内存上下文暴涨的排查记录)</em></li>
+<li><strong><a href="https://habr.com/ru/companies/postgrespro/articles/1125180/">Leader, follower and "do no harm": how BiHA fault tolerance works</a></strong> — Postgres Pro's in-process HA extension runs Raft-style elections only when a quorum has lost the leader, picks candidates by highest LSN, and fences writes directly inside client backends. <em>(slonik_pg · Habr / Postgres Professional)</em> [ru] <code>[vendor blog — substantive]</code> <em>(orig: Лидер, последователь и принцип «Не навреди»: как устроена отказоустойчивость BiHA)</em></li>
+<li><strong><a href="https://qiita.com/dulao5/items/f9e1f439ed428c0824ad">Pipelining TiDB transactions like PostgreSQL: two round trips from Go</a></strong> — A proof-of-concept library parses binary-protocol responses for a whole batched pessimistic transaction before choosing COMMIT or ROLLBACK, halving P95 latency (62.4 → 31.5 ms) at 400 TPS. <em>(dulao5 · Qiita)</em> [ja] <em>(orig: TiDB でも PostgreSQL の Pipeline のように：Go でトランザクションを 2 往復で終わらせる)</em></li>
+<li><strong><a href="https://www.modb.pro/db/2135238952311414784">Why PostgreSQL children linger as "postgres -D …"</a></strong> — On PG 12.7, 96 children showing the postmaster's command line were forks that never sent a valid startup packet, since init_ps_display() runs only after startup and admission checks. <em>(瓶盖吃芥末 · modb.pro)</em> [zh] <em>(orig: PG多主进程现象：子进程为什么长期显示postgres -D？)</em></li>
+<li><strong><a href="https://www.modb.pro/db/2136769288648355840">Global OOM from a PostgreSQL backup on a THP=always, zero-swap host</a></strong> — pg_dump plus tar compression with transparent huge pages set to always and no swap left anonymous memory unreclaimable; the proposed fixes (madvise, cgroup-capped backups, zram) were not yet applied. <em>(岳麓丹枫 · modb.pro)</em> [zh] <em>(orig: PG 数据库备份叠加 THP 与零 swap 引发全局 OOM 案例分析)</em></li>
+<li><strong><a href="https://habr.com/ru/companies/tuturu/articles/1124772/">How we scaled ClickHouse to 120 TB in a week without resharding</a></strong> — Instead of resharding ~8,000 tables, Tutu moved 30 TB to a second cluster stitched in via multi-cluster Distributed tables, and warns that differing remote_servers host order silently breaks deduplication. <em>(kbdl · Habr / Tutu)</em> [ru] <em>(orig: Как мы за неделю масштабировали ClickHouse на 120 ТБ без решардинга)</em></li>
+<li><strong><a href="https://habr.com/ru/companies/yandex_cloud_and_infra/articles/1121352/">Backups in SPQR: parallel restore and "almost" PITR</a></strong> — Restoring a sharded Postgres after an accidental drop means lining up per-shard WAL-G PITR with etcd metadata snapshots, including while data is moving between shards. <em>(denchickkk · Habr / Yandex Cloud)</em> [ru] <em>(orig: Бэкапы в SPQR: параллельное восстановление и «почти» PITR)</em></li>
+<li><strong><a href="https://pingkai.cn/tidbcommunity/blog/ef20836a">TiDB 8.1.4 → 8.5.4 in-place online upgrade, with data, pitfalls and a rollback plan</a></strong> — A rehearsal on restored production data exposed a zombie DDL job that hung TiDB startup, fixed by deleting its etcd key; production then saw Database Time peaks drop over 30%. <em>(TiDBer_HR53nQBE · tidb.net)</em> [zh] <em>(orig: 从 8.1.4 到 8.5.4：一次有数据、有坑、有回退预案的原地在线升级实录)</em></li>
+<li><strong><a href="https://zenn.dev/ca_hitomi/articles/67a305932bed06">Wall versus density: rebuilding unmodified PostgreSQL 19 on Wasm + Rust</a></strong> — A serverless-Postgres startup runs stock PG 19 as a wasm32 guest under a Rust host for tenant isolation: idle tenants cost zero memory, but heavy queries burn about 2× CPU. <em>(人見 · Zenn / Dleam)</em> [ja] <code>[vendor blog — substantive]</code> <code>[unverified: self-reported]</code> <em>(orig: 壁か密度か ── 無改変 PostgreSQL 19 を Wasm+Rust で組み直す)</em></li>
+<li><strong><a href="https://www.modb.pro/db/2134849179293933568">expdp ran 20 minutes without writing a row: the culprit was a missing DNS entry</a></strong> — On a 19c RAC, every NFS file operation retried an unresolvable server name about 2,000 times a second for up to 600 s; adding it to /etc/hosts fixed it. <em>(三石 · modb.pro)</em> [zh] <em>(orig: 两张表 112MB，expdp 跑了 20 多分钟没写出一行数据：真凶是一个没配的 DNS)</em></li>
+</ul>
+<h2 id="upcoming-events">Upcoming events</h2>
+<ul>
+<li><strong><a href="https://www.cidrdb.org/cidr2027/program.html">CIDR 2027 — Amsterdam, Jan 24–27, 2027</a></strong> — Single-track systems conference with the full program posted. Internals picks:<ul>
+<li><strong>The Case for Single-Version Concurrency Control in the Cloud</strong> (Nguyen, Haas, El-Hindi, Leis, Bernstein) — argues against MVCC for cloud engines; worth reading against heap and VACUUM costs.</li>
+<li><strong>EXPLAIN Yourself! Finding Query Planner Stalls Across DBMSes</strong> (Yu, Marcus, Kraska) — planner-latency pathologies hunted across engines, a source of planning-time regression cases.</li>
+<li><strong>Running Loops around Recursive SQL</strong> (de Graaf, Birler, Neumann, Yakovets) — recursive-CTE execution from the Umbra group, relevant to WITH RECURSIVE's working-table design.</li>
+</ul>
+</li>
+</ul>
+<h2 id="new-sources-added-this-week">New sources added this week</h2>
+<ul>
+<li><strong><a href="https://laurentrdc.xyz/">laurentrdc.xyz</a></strong> — Raft in Haskell tested by deterministic simulation and temporal-logic monitors, with the bugs it found written up. <em>(Laurent René de Cotret)</em></li>
+<li><strong><a href="https://efraingaray.com/en/blog/">efraingaray.com</a></strong> — upgrade benchmarks with a stated design: interleaved blocks, byte-identical data directories, an effect-size threshold. <em>(Efrain Garay)</em></li>
+<li><strong><a href="https://blog.leiysky.dev/">blog.leiysky.dev</a></strong> — essays on columnar-format internals, starting with Parquet archaeology. <em>(leiysky)</em></li>
+<li><strong><a href="https://zenn.dev/yamaren">zenn.dev/yamaren</a></strong> — InnoDB internals traced to source, with reproductions across versions and links to the MySQL bug reports. <em>(ren-yamanashi)</em> [ja]</li>
+<li><strong><a href="https://www.darkathena.top/">darkathena.top</a></strong> — source-level root-cause analysis of GaussDB/openGauss leaks and bugs with minimal repros. <em>(DarkAthena)</em> [zh]</li>
+</ul>
+<hr />
+<p><em>58 items · yield — mailing lists: 809 messages in window (509 hackers / 141 bugs / 142 committers / 12 general / 4 announce / 1 performance) → 29 shortlisted → 14 published (12 items, two announce releases in the PostgreSQL section) · blogs: ~176 posts and release tags in window → 85 shortlisted → 23 published · community: ~56 threads viewed (Reddit not scanned) → 4 shortlisted → 1 published · research: 67 cs.DB announcements Dec 21–25 → 10 shortlisted → 6 published · international: ru 33→12→4, zh 423→10→5, ja 197→10→4, fr 2→2→0; de scanned, nothing in window (polyglot search unavailable; native feeds, site APIs and browsers used instead).</em></p>
+      </article>
+    </div>
+    <footer>
+      <a href="../index.html">← All digests</a> ·
+      <a href="../feed.xml">RSS feed</a> ·
+      <a href="https://github.com/danolivo/dbms-digest/blob/main/digests/2026-12-21.md">View source on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>

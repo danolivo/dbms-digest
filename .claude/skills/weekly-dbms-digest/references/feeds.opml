@@ -220,6 +220,17 @@
            Returned 0 items (check, don't drop yet): tigerdata.com/blog/rss.xml, snowflake.com/en/blog/engineering/feed/, data-bene.io/en/index.xml,
            risingwave.com/blog/feed/, questdb.com/blog/rss.xml, s2.dev/blog/rss.xml, surrealdb.com/blog/rss.xml, lakehousebox.com/rss.xml, hexacluster.ai/feed.
            404: pgedge.com/blog/rss.xml, pgbackrest.org/news.xml, manishrjain.com/index.xml, cdelmonte.dev/rss.xml, singlestore.com/blog/rss.xml. pganalyze.com/feed.xml fails. -->
+      <!-- Added 2026-12-21 (week of 2026-12-14) -->
+      <outline type="rss" text="joeconway.com (Joe Conway) [confirmed, Hugo]" xmlUrl="https://joeconway.com/index.xml" htmlUrl="https://joeconway.com/"/>
+      <outline type="rss" text="Jack Vanlightly [confirmed, CORS-blocked - navigate + XHR]" xmlUrl="https://jack-vanlightly.com/blog?format=rss" htmlUrl="https://jack-vanlightly.com/blog"/>
+      <outline type="rss" text="ScyllaDB blog [confirmed]" xmlUrl="https://www.scylladb.com/feed/" htmlUrl="https://www.scylladb.com/blog/"/>
+      <outline type="rss" text="Redis blog [confirmed]" xmlUrl="https://redis.io/blog/feed/" htmlUrl="https://redis.io/blog/"/>
+      <outline type="rss" text="DoltHub blog [confirmed]" xmlUrl="https://www.dolthub.com/blog/rss.xml" htmlUrl="https://www.dolthub.com/blog/"/>
+      <!-- Added 2026-12-28 (week of 2026-12-21) -->
+      <outline type="rss" text="pganalyze blog [P2 reconciliation; confirmed, CORS-blocked - navigate + XHR]" xmlUrl="https://pganalyze.com/feed.xml" htmlUrl="https://pganalyze.com/blog"/>
+      <outline type="rss" text="gabrielebartolini.it (CNPG recipes) [confirmed, CORS-open]" xmlUrl="https://www.gabrielebartolini.it/index.xml" htmlUrl="https://www.gabrielebartolini.it/articles/"/>
+      <outline type="rss" text="laurentrdc.xyz [confirmed, CORS-open]" xmlUrl="https://laurentrdc.xyz/feed.xml" htmlUrl="https://laurentrdc.xyz/"/>
+      <outline type="rss" text="blog.leiysky.dev [confirmed, CORS-open]" xmlUrl="https://blog.leiysky.dev/rss.xml" htmlUrl="https://blog.leiysky.dev/"/>
     </outline>
   </body>
 </opml>
