@@ -89,6 +89,7 @@ fallback in SKILL.md step 7b to fall back on.
 - **Murat Demirbas — Metadata blog** `[solo]` — distributed systems & database papers, paper reviews. **Correction 2026-10-12:** the substack (feed `/feed`) carries teasers only; full text is still published at muratbuffalo.blogspot.com — scan the substack feed, read and link the blogspot post. P2. https://muratbuffalo.blogspot.com/
 - **The New Stack — Databases** `[org]` — news/trends; mixed, filter for substance. P3. https://thenewstack.io/data/
 - **QuestDB blog** `[org]` — time-series engine internals and skeptical benchmarking-methodology writing; surfaced via a strong HN thread ("Lies, Damn Lies and Database Benchmarks"). P3. https://questdb.com/blog/
+- **LynxDB blog** `[org]` — database-engine internals, including Go cache/GC measurements, Parquet sidecar indexing, and S3 storage. First-party project blog; filter release/product announcements. P3. https://lynxdb.org/blog/
 - **awesome-database-learning** `[pipe]` — curated internals reading list; mine for new primary sources. P3. https://github.com/pingcap/awesome-database-learning
 - **blog.dave.tf (David Anderson)** `[solo]` — occasional but deep systems/columnar-format write-ups (FastLanes Unified Transport Layout). P3. https://blog.dave.tf/
 - **cedardb.com/blog (Umbra/TUM lineage)** `[org]` — storage encodings, compression, vectorised execution; no sales pitch. Discovered via Lobsters /t/databases + r/databasedevelopment. P3. https://cedardb.com/blog/

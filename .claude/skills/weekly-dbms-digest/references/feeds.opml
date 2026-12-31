@@ -108,6 +108,7 @@
     <outline text="English blogs (added 2026-10-05 - feed reconciliation; [ok] unless noted)">
       <outline type="rss" text="PlanetScale blog" xmlUrl="https://planetscale.com/blog/feed.atom" htmlUrl="https://planetscale.com/blog"/>
       <outline type="rss" text="ClickHouse blog" xmlUrl="https://clickhouse.com/rss.xml" htmlUrl="https://clickhouse.com/blog"/>
+      <outline type="rss" text="LynxDB blog" xmlUrl="https://lynxdb.org/blog/feed.xml" htmlUrl="https://lynxdb.org/blog/"/>
       <outline type="rss" text="Franck Pachot (dev.to)" xmlUrl="https://dev.to/feed/franckpachot" htmlUrl="https://dev.to/franckpachot"/>
       <outline type="rss" text="Murat Demirbas (Substack)" xmlUrl="https://muratdemirbas.substack.com/feed" htmlUrl="https://muratdemirbas.substack.com/"/>
       <outline type="rss" text="emptysqua.re (A. Jesse Jiryu Davis)" xmlUrl="https://emptysqua.re/blog/index.xml" htmlUrl="https://emptysqua.re/blog/"/>
